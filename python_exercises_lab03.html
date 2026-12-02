@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python exercises lab03</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Packing and unpacking – tasks</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-task-1-packing-and-unpacking-values">Task 1 – Packing and unpacking values</a></li>
+<li class="level-3"><a href="#doc-1-task-2-extended-unpacking">Task 2 – Extended unpacking</a></li>
+<li class="level-3"><a href="#doc-1-task-3-dictionary-unpacking-and-collection-construction">Task 3 – Dictionary unpacking and collection construction</a></li>
+<li class="level-3"><a href="#doc-1-task-4-raster-dimensions">Task 4 – Raster dimensions</a></li>
+<li class="level-3"><a href="#doc-1-task-5-elevation-profile">Task 5 – Elevation profile</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Conditional statements and expressions – tasks</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-task-1-independent-and-alternative-conditions">Task 1 – Independent and alternative conditions</a></li>
+<li class="level-3"><a href="#doc-2-task-2-multiple-alternatives">Task 2 – Multiple alternatives</a></li>
+<li class="level-3"><a href="#doc-2-task-3-logical-conditions-and-conditional-expressions">Task 3 – Logical conditions and conditional expressions</a></li>
+<li class="level-3"><a href="#doc-2-task-4-slope-classification">Task 4 – Slope classification</a></li>
+<li class="level-3"><a href="#doc-2-task-5-image-selection">Task 5 – Image selection</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">For loops – tasks</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-task-1-iteration-with-range-and-enumerate">Task 1 – Iteration with range and enumerate</a></li>
+<li class="level-3"><a href="#doc-3-task-2-accumulation-and-filtering">Task 2 – Accumulation and filtering</a></li>
+<li class="level-3"><a href="#doc-3-task-3-loop-control-with-break-and-continue">Task 3 – Loop control with break and continue</a></li>
+<li class="level-3"><a href="#doc-3-task-4-area-of-selected-raster-cells">Task 4 – Area of selected raster cells</a></li>
+<li class="level-3"><a href="#doc-3-task-5-raster-band-storage-requirements">Task 5 – Raster band storage requirements</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Functions and function arguments – tasks</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-task-1-defining-functions-and-using-defaults">Task 1 – Defining functions and using defaults</a></li>
+<li class="level-3"><a href="#doc-4-task-2-positional-only-and-keyword-only-parameters">Task 2 – Positional-only and keyword-only parameters</a></li>
+<li class="level-3"><a href="#doc-4-task-3-variable-numbers-of-arguments">Task 3 – Variable numbers of arguments</a></li>
+<li class="level-3"><a href="#doc-4-task-4-raster-area-conversion">Task 4 – Raster area conversion</a></li>
+<li class="level-3"><a href="#doc-4-task-5-collecting-spectral-band-names">Task 5 – Collecting spectral band names</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Python exercises lab03</h1>
+        <section id="doc-1">
+<h2 id="doc-1-packing-and-unpacking-tasks">Packing and unpacking – tasks</h2>
+<p>Complete the tasks in Python or IPython. Each task is independent. Use the supplied data and the requested language constructs. Display the requested results.</p>
+<hr />
+<h3 id="doc-1-task-1-packing-and-unpacking-values">Task 1 – Packing and unpacking values</h3>
+<ul>
+<li>Pack <code>x</code> and <code>y</code> into a tuple named <code>point</code> without using parentheses.</li>
+<li>Unpack <code>point</code> into <code>east</code> and <code>north</code>.</li>
+<li>Swap the values of <code>east</code> and <code>north</code> using one assignment.</li>
+<li>Display <code>point</code>, <code>east</code> and <code>north</code> after the swap.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mi">450000</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">5500000</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-task-2-extended-unpacking">Task 2 – Extended unpacking</h3>
+<ul>
+<li>Unpack <code>code</code> into three individual characters.</li>
+<li>Unpack <code>values</code> into <code>first</code>, <code>middle</code> and <code>last</code> using a starred target for the middle items.</li>
+<li>Display the variables and the type of <code>middle</code>.</li>
+<li>Repeat the extended unpacking with <code>code</code> instead of <code>values</code>.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">code</span> <span class="o">=</span> <span class="s1">'RGB'</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-task-3-dictionary-unpacking-and-collection-construction">Task 3 – Dictionary unpacking and collection construction</h3>
+<ul>
+<li>Unpack the two keys of <code>base</code> into <code>key_1</code> and <code>key_2</code>.</li>
+<li>Unpack the two values into <code>rows</code> and <code>cols</code> using <code>.values()</code>.</li>
+<li>Unpack the two key-value pairs using <code>.items()</code>; unpack the first pair into <code>key</code> and <code>value</code>.</li>
+<li>Create a new dictionary using <code>**</code> that contains all entries of <code>base</code> but changes <code>cols</code> to <code>1200</code>.</li>
+<li>Create a new list using <code>*</code> that contains all items of <code>bands</code> followed by <code>'NIR'</code>.</li>
+<li>Display the new collections and the unchanged original collections.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+<span class="n">bands</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-task-4-raster-dimensions">Task 4 – Raster dimensions</h3>
+<p>A raster is described by a tuple containing its number of rows, number of columns and number of spectral bands. Each band has the same pixel size.</p>
+<p>Unpack the raster dimensions into three descriptively named variables. Calculate the number of spatial pixels (<code>rows * cols</code>) and the total number of stored values (<code>rows * cols * bands</code>). Pack these two results into a tuple named <code>summary</code> and display it. Do not access the tuple items by index.</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-task-5-elevation-profile">Task 5 – Elevation profile</h3>
+<p>A sequence contains elevation measurements in metres along a profile. Separate the first and last elevation from all intermediate measurements using one extended unpacking assignment. Calculate the net elevation change (last minus first). Construct a new list using <code>*</code> that contains the first elevation, all intermediate elevations, the last elevation and an additional measurement of 137 m. Display the intermediate measurements, the elevation change and the extended profile. The original profile must remain unchanged.</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">profile</span> <span class="o">=</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">124</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">132</span><span class="p">)</span>
+</code></pre>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-conditional-statements-and-expressions-tasks">Conditional statements and expressions – tasks</h2>
+<p>Complete the tasks in Python or IPython. Each task is independent. Use the supplied data and the requested language constructs. Display the requested results.</p>
+<hr />
+<h3 id="doc-2-task-1-independent-and-alternative-conditions">Task 1 – Independent and alternative conditions</h3>
+<ul>
+<li>Use two independent <code>if</code> statements. Print <code>'Positive'</code> if <code>x &gt; 0</code> and <code>'Even'</code> if <code>x % 2 == 0</code>.</li>
+<li>Repeat using <code>if ... elif</code> with the same conditions and messages.</li>
+<li>Run both versions with <code>x = 8</code>, then with <code>x = -4</code>. Compare the outputs.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mi">8</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-task-2-multiple-alternatives">Task 2 – Multiple alternatives</h3>
+<ul>
+<li>Assign <code>'Negative'</code>, <code>'Zero'</code> or <code>'Positive'</code> to <code>label</code> using <code>if ... elif ... else</code>.</li>
+<li>Display <code>label</code>.</li>
+<li>Repeat the test with <code>x = 0</code> and <code>x = 12</code>.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="mi">5</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-task-3-logical-conditions-and-conditional-expressions">Task 3 – Logical conditions and conditional expressions</h3>
+<ul>
+<li>Use <code>and</code> and <code>in</code> to assign <code>True</code> to <code>valid</code> only if <code>0 &lt;= value &lt;= 100</code> and <code>code</code> belongs to <code>allowed</code>.</li>
+<li>Use <code>if ... else</code> to assign <code>'Accepted'</code> or <code>'Rejected'</code> to <code>status</code> based on <code>valid</code>.</li>
+<li>Replace that statement with a conditional expression.</li>
+<li>Test the code again with <code>code = 'C'</code>.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">value</span> <span class="o">=</span> <span class="mi">75</span>
+<span class="n">code</span> <span class="o">=</span> <span class="s1">'B'</span>
+<span class="n">allowed</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-task-4-slope-classification">Task 4 – Slope classification</h3>
+<p>Classify a slope angle in degrees according to these exercise-specific rules:</p>
+<table>
+<thead>
+<tr>
+<th>Angle</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outside 0–90</td>
+<td><code>Invalid</code></td>
+</tr>
+<tr>
+<td>0 to less than 5</td>
+<td><code>Flat</code></td>
+</tr>
+<tr>
+<td>5 to less than 15</td>
+<td><code>Gentle</code></td>
+</tr>
+<tr>
+<td>15 to 90 inclusive</td>
+<td><code>Steep</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use a single <code>if ... elif ... else</code> statement. Display the resulting label. Test the same code for <code>-2</code>, <code>5</code>, <code>15</code> and <code>90</code> as well as the initial value. Do not use a loop or a function.</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">slope</span> <span class="o">=</span> <span class="mi">12</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-task-5-image-selection">Task 5 – Image selection</h3>
+<p>An image is accepted if its sensor is either <code>'Sentinel-2'</code> or <code>'Landsat 9'</code>, its cloud cover is between 0 and 20 percent inclusive, and its pixel size is positive and no greater than 30 m.</p>
+<p>Use one <code>if ... else</code> statement with combined conditions. Display <code>'Accepted'</code> or <code>'Rejected'</code>. Test the initial data, then change <code>cloud_cover</code> to <code>25</code> and repeat the test.</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">sensor</span> <span class="o">=</span> <span class="s1">'Sentinel-2'</span>
+<span class="n">cloud_cover</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="n">pixel_size</span> <span class="o">=</span> <span class="mi">10</span>
+</code></pre>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-for-loops-tasks">For loops – tasks</h2>
+<p>Complete the tasks in Python or IPython. Each task is independent. Use the supplied data and the requested language constructs. Display the requested results.</p>
+<hr />
+<h3 id="doc-3-task-1-iteration-with-range-and-enumerate">Task 1 – Iteration with range and enumerate</h3>
+<ul>
+<li>Use <code>range()</code> to print the integers 2, 4, 6, 8 and 10.</li>
+<li>Use <code>range(len(values))</code> to double each item of <code>values</code> in place.</li>
+<li>Display <code>values</code>.</li>
+<li>Use <code>enumerate()</code> to print each item of the modified list with its sequence number starting from 1.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-task-2-accumulation-and-filtering">Task 2 – Accumulation and filtering</h3>
+<ul>
+<li>Use a <code>for</code> loop to calculate the sum of all items in <code>values</code>.</li>
+<li>In the same loop, count the positive items and append them to a new list named <code>positive</code>.</li>
+<li>Display the total, the count and the new list.</li>
+<li>Do not use <code>sum()</code> or a list comprehension.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-task-3-loop-control-with-break-and-continue">Task 3 – Loop control with break and continue</h3>
+<ul>
+<li>Iterate over <code>values</code> and skip negative numbers using <code>continue</code>.</li>
+<li>Stop at the first zero using <code>break</code>.</li>
+<li>Append all remaining processed values to <code>selected</code>.</li>
+<li>Display <code>selected</code> after the loop.</li>
+<li>Explain why the values after zero are not included.</li>
+</ul>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-task-4-area-of-selected-raster-cells">Task 4 – Area of selected raster cells</h3>
+<p>A list contains land-cover class codes for square raster cells. Code <code>2</code> represents forest. Each cell has a side length of 10 m.</p>
+<p>Use a <code>for</code> loop to count the forest cells. Calculate their total area in square metres after the loop. Display the count and the area. Do not use the list method <code>.count()</code>.</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">classes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">pixel_size</span> <span class="o">=</span> <span class="mi">10</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-task-5-raster-band-storage-requirements">Task 5 – Raster band storage requirements</h3>
+<p>A dictionary contains spectral band names and the number of bytes required to store one value in each band. Every band has the same number of rows and columns.</p>
+<p>Iterate over the dictionary with <code>.items()</code>. Calculate the storage size in bytes for each band (<code>rows * cols * bytes_per_value</code>) and store it in a new dictionary. Accumulate the total size in bytes in the same loop. Display the new dictionary, the total number of bytes and the total size in MiB (<code>1024 ** 2</code> bytes per MiB). Ignore file headers and compression.</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">rows</span> <span class="o">=</span> <span class="mi">800</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">bytes_per_value</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'QA'</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+</code></pre>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-functions-and-function-arguments-tasks">Functions and function arguments – tasks</h2>
+<p>Complete the tasks in Python or IPython. Each task is independent. Use the supplied data and the requested language constructs. Display the requested results.</p>
+<hr />
+<h3 id="doc-4-task-1-defining-functions-and-using-defaults">Task 1 – Defining functions and using defaults</h3>
+<ul>
+<li>Define <code>f(x, y=5)</code> to calculate and return <code>x + y</code>. Store the result in a local variable before returning it.</li>
+<li>Call the function with the following arguments: <code>(10)</code>, <code>(10, 20)</code>, <code>(10, y=20)</code>, <code>(y=20, x=10)</code> and <code>(x=10)</code>.</li>
+<li>Display each result.</li>
+<li>Identify the parameters with and without a default value. Are they positional-only, positional-or-keyword or keyword-only?</li>
+</ul>
+<hr />
+<h3 id="doc-4-task-2-positional-only-and-keyword-only-parameters">Task 2 – Positional-only and keyword-only parameters</h3>
+<ul>
+<li>Define <code>f(p1, /, a1, *, k1=2)</code> to calculate and return <code>(p1 + a1) * k1</code>.</li>
+<li>Test the calls below separately. Identify which calls are valid before executing them. For invalid calls, explain why Python raises <code>TypeError</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">a1</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">k1</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">a1</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">k1</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">f</span><span class="p">(</span><span class="n">p1</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">a1</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-task-3-variable-numbers-of-arguments">Task 3 – Variable numbers of arguments</h3>
+<ul>
+<li>Define <code>collect(*args, **kwargs)</code> to return both collected objects.</li>
+<li>Call it without arguments, with three positional arguments, with two keyword arguments, and with both kinds together.</li>
+<li>Unpack the returned values into <code>positional</code> and <code>named</code>. Display both objects for each call.</li>
+<li>Display the type of each collected object.</li>
+</ul>
+<hr />
+<h3 id="doc-4-task-4-raster-area-conversion">Task 4 – Raster area conversion</h3>
+<p>The spatial area of a raster with square cells is <code>rows * cols * pixel_size ** 2</code> square metres. One hectare is 10,000 m².</p>
+<p>Define <code>raster_area(rows, cols, pixel_size=10, *, hectares=False)</code>. Return the area in square metres by default or in hectares if <code>hectares</code> is <code>True</code>. If any dimension or the pixel size is non-positive, return <code>None</code> immediately.</p>
+<p>Test the function with the initial dimensions, with <code>pixel_size=20</code>, with <code>hectares=True</code>, and with zero rows. Use both positional and keyword arguments. Display the returned values (use <code>print()</code> to display <code>None</code>).</p>
+<p>Initial data:</p>
+<pre><code class="language-python"><span class="n">rows</span> <span class="o">=</span> <span class="mi">800</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="mi">1000</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-task-5-collecting-spectral-band-names">Task 5 – Collecting spectral band names</h3>
+<p>A function is needed to append one spectral band name to a list. A caller may supply an existing list or omit it.</p>
+<p>Define <code>add_band(band, bands=None)</code>. If no list is supplied, create a new empty list inside the function. Append the band and return the list.</p>
+<p>Call the function twice without supplying <code>bands</code>, using <code>'B02'</code> and <code>'B04'</code>. Store the results separately and display them. Use <code>is</code> to check whether the results refer to the same list. Next pass the first list explicitly to a third call with <code>'B03'</code> and display both lists again. Explain why the first list changes. Do not use a mutable default value.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

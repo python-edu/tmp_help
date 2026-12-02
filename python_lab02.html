@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python lab02</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Objects and methods</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-what-is-an-object">What is an object?</a></li>
+<li class="level-3"><a href="#doc-1-objects-in-python">Objects in Python</a></li>
+<li class="level-3"><a href="#doc-1-attributes-methods-and-dot-notation">Attributes, methods and dot notation</a></li>
+<li class="level-3"><a href="#doc-1-functions-and-methods">Functions and methods</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Strings</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-what-is-a-string">What is a string?</a></li>
+<li class="level-3"><a href="#doc-2-creating-strings">Creating strings</a></li>
+<li class="level-4"><a href="#doc-2-string-literals-and-quotation-marks">String literals and quotation marks</a></li>
+<li class="level-4"><a href="#doc-2-triple-quotes-and-multiline-strings">Triple quotes and multiline strings</a></li>
+<li class="level-4"><a href="#doc-2-converting-other-values-to-strings">Converting other values to strings</a></li>
+<li class="level-3"><a href="#doc-2-immutability">Immutability</a></li>
+<li class="level-3"><a href="#doc-2-escape-sequences">Escape sequences</a></li>
+<li class="level-4"><a href="#doc-2-line-endings-linux-macos-and-windows">Line endings – Linux, macOS and Windows</a></li>
+<li class="level-3"><a href="#doc-2-raw-string-literals">Raw string literals</a></li>
+<li class="level-3"><a href="#doc-2-operators">Operators</a></li>
+<li class="level-3"><a href="#doc-2-membership-operators">Membership operators</a></li>
+<li class="level-3"><a href="#doc-2-indexing-and-slicing">Indexing and slicing</a></li>
+<li class="level-3"><a href="#doc-2-string-methods">String methods</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Lists</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-creating-lists">Creating lists</a></li>
+<li class="level-4"><a href="#doc-3-basic-creation-list-literals">Basic creation: list literals</a></li>
+<li class="level-4"><a href="#doc-3-from-another-object-list">From another object: list()</a></li>
+<li class="level-4"><a href="#doc-3-from-a-sequence-of-integers-range">From a sequence of integers: range()</a></li>
+<li class="level-4"><a href="#doc-3-by-combining-or-repeating-lists">By combining or repeating lists</a></li>
+<li class="level-4"><a href="#doc-3-from-parts-of-a-string-or-another-list">From parts of a string or another list</a></li>
+<li class="level-3"><a href="#doc-3-accessing-items">Accessing items</a></li>
+<li class="level-3"><a href="#doc-3-mutability">Mutability</a></li>
+<li class="level-3"><a href="#doc-3-list-methods">List methods</a></li>
+<li class="level-3"><a href="#doc-3-list-operations-and-built-in-functions">List operations and built-in functions</a></li>
+<li class="level-3"><a href="#doc-3-sorting-and-reversing">Sorting and reversing</a></li>
+<li class="level-3"><a href="#doc-3-nested-lists">Nested lists</a></li>
+<li class="level-3"><a href="#doc-3-shared-references-and-copying-lists">Shared references and copying lists</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Dictionaries</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-creating-dictionaries">Creating dictionaries</a></li>
+<li class="level-4"><a href="#doc-4-basic-creation-dictionary-literals">Basic creation: dictionary literals</a></li>
+<li class="level-4"><a href="#doc-4-from-named-arguments-dict">From named arguments: dict()</a></li>
+<li class="level-3"><a href="#doc-4-accessing-values">Accessing values</a></li>
+<li class="level-3"><a href="#doc-4-mutability">Mutability</a></li>
+<li class="level-3"><a href="#doc-4-dictionary-methods">Dictionary methods</a></li>
+<li class="level-3"><a href="#doc-4-keys-values-and-entries">Keys, values and entries</a></li>
+<li class="level-3"><a href="#doc-4-nested-dictionaries">Nested dictionaries</a></li>
+<li class="level-3"><a href="#doc-4-shared-references-and-copying-dictionaries">Shared references and copying dictionaries</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Tuples</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-creating-tuples">Creating tuples</a></li>
+<li class="level-4"><a href="#doc-5-basic-creation-tuple-literals">Basic creation: tuple literals</a></li>
+<li class="level-4"><a href="#doc-5-from-another-object-tuple">From another object: tuple()</a></li>
+<li class="level-4"><a href="#doc-5-by-combining-or-repeating-tuples">By combining or repeating tuples</a></li>
+<li class="level-3"><a href="#doc-5-accessing-items-and-tuple-operations">Accessing items and tuple operations</a></li>
+<li class="level-3"><a href="#doc-5-immutability">Immutability</a></li>
+<li class="level-3"><a href="#doc-5-choosing-a-list-or-a-tuple">Choosing a list or a tuple</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-6">Collections and iterables</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-6-collections-sequences-and-mappings">Collections, sequences and mappings</a></li>
+<li class="level-3"><a href="#doc-6-iterable-objects">Iterable objects</a></li>
+<li class="level-3"><a href="#doc-6-mutability">Mutability</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Python lab02</h1>
+        <section id="doc-1">
+<h2 id="doc-1-objects-and-methods">Objects and methods</h2>
+<p>Python represents data as objects. This guide introduces types, attributes, methods and the notation used to access them.</p>
+<ul>
+<li><a href="https://docs.python.org/3/reference/datamodel.html#objects-values-and-types">Python documentation – Objects, values and types</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#attribute-references">Python documentation – Attribute references</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html">Python documentation – Built-in types</a></li>
+</ul>
+<hr />
+<h3 id="doc-1-what-is-an-object">What is an object?</h3>
+<p>In the real world, things have properties, and we can perform operations on them.</p>
+<p>Consider a digital image:</p>
+<ul>
+<li>Properties: width, height, number of bands.</li>
+<li>Operations: resize, rotate, crop.</li>
+</ul>
+<p>In programming, we can represent such a thing as an object. An object combines data and operations related to that data.</p>
+<hr />
+<h3 id="doc-1-objects-in-python">Objects in Python</h3>
+<p>Python uses the same idea to represent data, including numbers, strings and collections.</p>
+<ul>
+<li>Each object has a type, a value and an identity.</li>
+<li>A variable name refers to an object.</li>
+<li>Attributes provide access to information about an object.</li>
+<li>Methods perform operations associated with an object.</li>
+<li>The object type determines which attributes and methods are available.</li>
+</ul>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">int</span><span class="s1">'&gt;</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mf">10.5</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">float</span><span class="s1">'&gt;</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="s1">'Sentinel-2'</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">str</span><span class="s1">'&gt;</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-attributes-methods-and-dot-notation">Attributes, methods and dot notation</h3>
+<p>Python uses dot notation (<code>.</code>) to access attributes and methods.</p>
+<ul>
+<li><code>object.attribute</code> – access an attribute.</li>
+<li><code>object.method()</code> – call a method without arguments.</li>
+<li><code>object.method(argument)</code> – call a method with an argument.</li>
+</ul>
+<p>For a floating-point number, <code>real</code> and <code>imag</code> provide its real and imaginary parts. The <code>is_integer()</code> method checks whether its value is a whole number.</p>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mf">12.5</span>
+
+<span class="n">x</span><span class="o">.</span><span class="n">real</span>
+<span class="mf">12.5</span>
+
+<span class="n">x</span><span class="o">.</span><span class="n">imag</span>
+<span class="mf">0.0</span>
+
+<span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">()</span>
+<span class="kc">False</span>
+</code></pre>
+<ul>
+<li><code>x</code> – a name referring to an object.</li>
+<li><code>real</code>, <code>imag</code> – attributes.</li>
+<li><code>is_integer()</code> – method call.</li>
+<li><code>float</code> – object type.</li>
+</ul>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mf">12.0</span>
+
+<span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">()</span>
+<span class="kc">True</span>
+</code></pre>
+<p>A method can return a result, modify an object, or do both, depending on the method and object type.</p>
+<hr />
+<h3 id="doc-1-functions-and-methods">Functions and methods</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function(object)</code></td>
+<td><code>round(value)</code></td>
+<td>Pass an object to a function</td>
+</tr>
+<tr>
+<td><code>object.attribute</code></td>
+<td><code>value.real</code></td>
+<td>Access an attribute</td>
+</tr>
+<tr>
+<td><code>object.method()</code></td>
+<td><code>value.is_integer()</code></td>
+<td>Call a method on an object</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-strings">Strings</h2>
+<p>Strings represent text. This guide introduces string literals, escape sequences, indexing, slicing and common string operations.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#string-and-bytes-literals">Python documentation – String literals, escape sequences and raw strings</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str">Python documentation – Text sequence type (str)</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python documentation – Common sequence operations</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#membership-test-operations">Python documentation – Membership test operations</a></li>
+<li><a href="https://docs.python.org/3.10/library/functions.html#open">Python documentation – Line endings in text files</a></li>
+</ul>
+<hr />
+<h3 id="doc-2-what-is-a-string">What is a string?</h3>
+<p>A string is an ordered sequence of characters that represents text, for example a label, a file name or a message. In Python, the type of a string is <code>str</code>.</p>
+<ul>
+<li>A string is a sequence and an iterable: it provides its characters one at a time, in their original order. In this sense it can be treated as an ordered collection of characters, although its main purpose is representing text.</li>
+<li>A string literal is written between matching single quotes (<code>'...'</code>), double quotes (<code>&quot;...&quot;</code>), triple single quotes (<code>'''...'''</code>) or triple double quotes (<code>&quot;&quot;&quot;...&quot;&quot;&quot;</code>). The delimiters are not part of the value. Triple quotes also permit line breaks.</li>
+<li>A string may contain letters, digits, spaces, punctuation and special characters.</li>
+<li>A string may be empty or contain just one character. Python has no separate character type.</li>
+<li>A string containing digits is still text, not a number.</li>
+<li>Strings are immutable: their contents cannot be changed after creation.</li>
+</ul>
+<pre><code class="language-python"><span class="s1">''</span>
+<span class="s1">''</span>
+
+<span class="s2">""</span>
+<span class="s1">''</span>
+
+<span class="s1">'Red'</span>
+<span class="s1">'Red'</span>
+
+<span class="s2">"Red"</span>
+<span class="s1">'Red'</span>
+
+<span class="sd">'''Red'''</span>
+<span class="s1">'Red'</span>
+
+<span class="sd">"""Red"""</span>
+<span class="s1">'Red'</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="s1">'10'</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">str</span><span class="s1">'&gt;</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">int</span><span class="s1">'&gt;</span>
+
+<span class="s1">'A'</span>
+<span class="s1">'A'</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-creating-strings">Creating strings</h3>
+<p>Strings can be written as literals or constructed by converting other values to text.</p>
+<h4 id="doc-2-string-literals-and-quotation-marks">String literals and quotation marks</h4>
+<p>A string literal is text written directly in Python code, enclosed in quotation marks.</p>
+<ul>
+<li>Single quotes (<code>'...'</code>) and double quotes (<code>&quot;...&quot;</code>) have the same meaning. Choose one style consistently.</li>
+<li>The opening and closing quotation marks must match. They are not part of the string itself.</li>
+<li>Use the other type of quotation mark when the text contains a quote or an apostrophe.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span> <span class="o">=</span> <span class="s1">'Sentinel-2'</span>
+
+<span class="n">label</span> <span class="o">=</span> <span class="s2">"Red band"</span>
+
+<span class="s1">'Sentinel-2'</span> <span class="o">==</span> <span class="s2">"Sentinel-2"</span>
+<span class="kc">True</span>
+
+<span class="s2">"It's a clear image"</span>
+<span class="s2">"It's a clear image"</span>
+
+<span class="s1">'The label is "Red"'</span>
+<span class="s1">'The label is "Red"'</span>
+</code></pre>
+<h4 id="doc-2-triple-quotes-and-multiline-strings">Triple quotes and multiline strings</h4>
+<p>Triple single quotes (<code>'''...'''</code>) or triple double quotes (<code>&quot;&quot;&quot;...&quot;&quot;&quot;</code>) allow a string literal to extend across multiple lines. Line breaks and spaces inside the literal become part of the string.</p>
+<pre><code class="language-python"><span class="n">message</span> <span class="o">=</span> <span class="s2">"""Sensor: Sentinel-2</span>
+<span class="s2">Band: Red</span>
+<span class="s2">Resolution: 10 m"""</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<span class="n">Sensor</span><span class="p">:</span> <span class="n">Sentinel</span><span class="o">-</span><span class="mi">2</span>
+<span class="n">Band</span><span class="p">:</span> <span class="n">Red</span>
+<span class="n">Resolution</span><span class="p">:</span> <span class="mi">10</span> <span class="n">m</span>
+</code></pre>
+<h4 id="doc-2-converting-other-values-to-strings">Converting other values to strings</h4>
+<p>Use <code>str(value)</code> to create a string from another value.</p>
+<pre><code class="language-python"><span class="nb">str</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="s1">'10'</span>
+
+<span class="nb">str</span><span class="p">(</span><span class="mf">10.5</span><span class="p">)</span>
+<span class="s1">'10.5'</span>
+
+<span class="nb">str</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="s1">'True'</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-immutability">Immutability</h3>
+<p>Strings are immutable: assigning to an individual character is not allowed. The following assignment raises <code>TypeError</code>.</p>
+<pre><code class="language-python"><span class="n">label</span> <span class="o">=</span> <span class="s1">'Red'</span>
+
+<span class="n">label</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'B'</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="s1">'str'</span> <span class="nb">object</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">support</span> <span class="n">item</span> <span class="n">assignment</span>
+</code></pre>
+<p>Operations and methods return new strings instead of changing the original string. Assigning a result to the same name changes the object that the name refers to, not the original string.</p>
+<pre><code class="language-python"><span class="n">label</span>
+<span class="s1">'Red'</span>
+
+<span class="n">upper_label</span> <span class="o">=</span> <span class="n">label</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="n">upper_label</span>
+<span class="s1">'RED'</span>
+
+<span class="n">label</span>
+<span class="s1">'Red'</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-escape-sequences">Escape sequences</h3>
+<p>Some characters are difficult to type directly in a string literal. An escape sequence starts with a backslash (<code>\</code>) and tells Python how to interpret the following character or characters.</p>
+<table>
+<thead>
+<tr>
+<th>Escape sequence</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>Line feed (LF)</td>
+<td>Starts a new line in displayed text.</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Horizontal tab (TAB)</td>
+<td>Moves to the next tab stop. Useful for separating or aligning text.</td>
+</tr>
+<tr>
+<td><code>\r</code></td>
+<td>Carriage return (CR)</td>
+<td>Moves the cursor back to the beginning of the same line in a terminal, without starting a new line.</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>Backslash</td>
+<td>Inserts one actual backslash, rather than starting an escape sequence.</td>
+</tr>
+<tr>
+<td><code>\'</code></td>
+<td>Single quote</td>
+<td>Inserts an apostrophe or single quote, even inside a single-quoted string.</td>
+</tr>
+<tr>
+<td><code>\&quot;</code></td>
+<td>Double quote</td>
+<td>Inserts a double quote, even inside a double-quoted string.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s1">'Red</span><span class="se">\n</span><span class="s1">Green</span><span class="se">\n</span><span class="s1">Blue'</span><span class="p">)</span>
+<span class="n">Red</span>
+<span class="n">Green</span>
+<span class="n">Blue</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Band</span><span class="se">\t</span><span class="s1">Value'</span><span class="p">)</span>
+<span class="n">Band</span>	<span class="n">Value</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'It</span><span class="se">\'</span><span class="s1">s a clear image'</span><span class="p">)</span>
+<span class="n">It</span><span class="s1">'s a clear image</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The label is </span><span class="se">\"</span><span class="s2">Red</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">The</span> <span class="n">label</span> <span class="ow">is</span> <span class="s2">"Red"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'C:</span><span class="se">\\</span><span class="s1">data</span><span class="se">\\</span><span class="s1">new</span><span class="se">\\</span><span class="s1">image.tif'</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">data</span>\<span class="n">new</span>\<span class="n">image</span><span class="o">.</span><span class="n">tif</span>
+</code></pre>
+<ul>
+<li><code>\n</code> and <code>\t</code> each represent one character, not two. A tab moves to the next tab stop; the number of displayed spaces depends on the output environment.</li>
+<li>The interpreter normally shows a string's representation (including escape sequences); <code>print()</code> displays the actual text.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s1">'A</span><span class="se">\n</span><span class="s1">B'</span>
+
+<span class="n">text</span>
+<span class="s1">'A</span><span class="se">\n</span><span class="s1">B'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">A</span>
+<span class="n">B</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="mi">3</span>
+</code></pre>
+<h4 id="doc-2-line-endings-linux-macos-and-windows">Line endings – Linux, macOS and Windows</h4>
+<p>Text files use special characters to mark the end of each line (EOL, end of line).</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Line ending</th>
+<th>Python notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux / modern macOS</td>
+<td>LF (line feed)</td>
+<td><code>\n</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>CRLF (carriage return + line feed)</td>
+<td><code>\r\n</code></td>
+</tr>
+<tr>
+<td>Classic Mac OS (before Mac OS X)</td>
+<td>CR (carriage return)</td>
+<td><code>\r</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>LF and CR are different characters. CR traditionally moves the cursor to the beginning of the current line; LF moves it to the next line.</li>
+<li>CRLF consists of two characters.</li>
+<li>These are conventional text-file line endings, not restrictions: a file on any system can contain any of them.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">len</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="mi">1</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="s1">'</span><span class="se">\r\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="mi">2</span>
+</code></pre>
+<blockquote>
+<p>Use <code>\n</code> for new lines in Python code on all platforms. By default, when Python reads text files, it converts LF, CRLF and CR to <code>\n</code>. When writing text files, it translates <code>\n</code> to the operating system's default line ending (CRLF on Windows, LF on Linux and macOS).</p>
+</blockquote>
+<hr />
+<h3 id="doc-2-raw-string-literals">Raw string literals</h3>
+<p>A raw string literal starts with <code>r</code> before its opening quote. In an ordinary string literal, Python interprets sequences such as <code>\n</code> and <code>\t</code>. In a raw string literal, those sequences remain as two characters: a backslash followed by a letter.</p>
+<pre><code class="language-text">r&#x27;text&#x27;
+
+r&quot;text&quot;
+</code></pre>
+<p>Raw strings are useful for Windows paths and regular expressions.</p>
+<pre><code class="language-python"><span class="n">ordinary</span> <span class="o">=</span> <span class="s1">'A</span><span class="se">\n</span><span class="s1">B'</span>
+
+<span class="n">raw</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'A\nB'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ordinary</span><span class="p">)</span>
+<span class="n">A</span>
+<span class="n">B</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="n">A</span>\<span class="n">nB</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">ordinary</span><span class="p">)</span>
+<span class="mi">3</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="mi">4</span>
+
+<span class="n">ordinary</span> <span class="o">==</span> <span class="n">raw</span>
+<span class="kc">False</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">str</span><span class="s1">'&gt;</span>
+</code></pre>
+<p>A Windows path can contain sequences such as <code>\n</code> and <code>\t</code>, which have a special meaning in an ordinary string literal.</p>
+<pre><code class="language-python"><span class="n">incorrect_path</span> <span class="o">=</span> <span class="s1">'C:</span><span class="se">\n</span><span class="s1">ew</span><span class="se">\t</span><span class="s1">est.tif'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">incorrect_path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>
+<span class="n">ew</span>	<span class="n">est</span><span class="o">.</span><span class="n">tif</span>
+
+<span class="n">escaped_path</span> <span class="o">=</span> <span class="s1">'C:</span><span class="se">\\</span><span class="s1">new</span><span class="se">\\</span><span class="s1">test.tif'</span>
+
+<span class="n">raw_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'C:\new\test.tif'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">escaped_path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">new</span>\<span class="n">test</span><span class="o">.</span><span class="n">tif</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">raw_path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">new</span>\<span class="n">test</span><span class="o">.</span><span class="n">tif</span>
+
+<span class="n">escaped_path</span> <span class="o">==</span> <span class="n">raw_path</span>
+<span class="kc">True</span>
+
+<span class="n">incorrect_path</span> <span class="o">==</span> <span class="n">raw_path</span>
+<span class="kc">False</span>
+</code></pre>
+<p>In the first path, <code>\n</code> and <code>\t</code> are interpreted as a newline and a tab. The other two literals create the same correct path. A raw string is not a separate data type; its type is still <code>str</code>.</p>
+<ul>
+<li>A raw string literal cannot end with an odd number of backslashes because a backslash can escape a closing quote in the source code.</li>
+<li>To create a path ending in a single backslash, use an ordinary literal with escaped backslashes or concatenate a raw string with a backslash.</li>
+</ul>
+<pre><code class="language-python"><span class="n">path</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'C:\new'</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">new</span>\
+</code></pre>
+<hr />
+<h3 id="doc-2-operators">Operators</h3>
+<p>Use <code>+</code> to concatenate strings and <code>*</code> to repeat them.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Concatenation</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Repetition</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="s1">'Sentinel'</span> <span class="o">+</span> <span class="s1">'-2'</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="s1">'-'</span> <span class="o">*</span> <span class="mi">5</span>
+<span class="s1">'-----'</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-membership-operators">Membership operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning for strings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td>The substring occurs in the string</td>
+</tr>
+<tr>
+<td><code>not in</code></td>
+<td>The substring does not occur in the string</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Both operators return a Boolean value.</li>
+<li>Membership tests in strings are case-sensitive.</li>
+<li>Use <code>substring in string</code> to test for a character or a sequence of characters.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="s1">'2'</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">True</span>
+
+<span class="s1">'Sentinel'</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">True</span>
+
+<span class="s1">'sentinel'</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">False</span>
+
+<span class="s1">'Landsat'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">True</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-indexing-and-slicing">Indexing and slicing</h3>
+<ul>
+<li>Indexing starts at zero.</li>
+<li>Negative indices count from the end.</li>
+<li><code>len()</code> returns the number of Unicode code points in a string (characters in these examples).</li>
+<li>In <code>text[start:stop:step]</code>, the stop index is excluded.</li>
+</ul>
+<pre><code class="language-text">text[index]
+
+text[start:stop:step]
+</code></pre>
+<ul>
+<li><code>index</code> – position of one character.</li>
+<li><code>start</code> – first position; <code>stop</code> – excluded boundary; <code>step</code> – distance between positions.</li>
+<li>The slice parameters are optional. A negative step reads backwards.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">sensor</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="s1">'S'</span>
+
+<span class="n">sensor</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="s1">'2'</span>
+
+<span class="n">sensor</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span>
+<span class="s1">'Sentinel'</span>
+
+<span class="n">sensor</span><span class="p">[</span><span class="mi">9</span><span class="p">:]</span>
+<span class="s1">'2'</span>
+
+<span class="n">sensor</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="s1">'2-lenitneS'</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">sensor</span><span class="p">)</span>
+<span class="mi">10</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-string-methods">String methods</h3>
+<ul>
+<li>Call methods using dot notation: <code>object.method()</code> (see <a href="#doc-1">Objects and methods</a>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.lower()</code></td>
+<td>Convert to lowercase</td>
+</tr>
+<tr>
+<td><code>.upper()</code></td>
+<td>Convert to uppercase</td>
+</tr>
+<tr>
+<td><code>.strip()</code></td>
+<td>Remove leading and trailing whitespace</td>
+</tr>
+<tr>
+<td><code>.replace(old, new)</code></td>
+<td>Replace text</td>
+</tr>
+<tr>
+<td><code>.startswith(prefix)</code></td>
+<td>Test the beginning</td>
+</tr>
+<tr>
+<td><code>.endswith(suffix)</code></td>
+<td>Test the end</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="s1">' RED '</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="s1">'red'</span>
+
+<span class="s1">'image.tif'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.tif'</span><span class="p">,</span> <span class="s1">'.png'</span><span class="p">)</span>
+<span class="s1">'image.png'</span>
+
+<span class="s1">'image.tif'</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.tif'</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre>
+<ul>
+<li>String methods do not modify the original string.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="s1">'sentinel-2'</span>
+
+<span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+</code></pre>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-lists">Lists</h2>
+<p>Lists store ordered collections of values that can be changed. They support indexing, slicing, membership tests and methods for modifying their contents.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/tutorial/introduction.html#lists">Python documentation – Lists</a></li>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#mutable-sequence-types">Python documentation – Mutable sequence operations</a></li>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#list">Python documentation – list()</a></li>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#range">Python documentation – range()</a></li>
+<li><a href="https://docs.python.org/3.10/tutorial/datastructures.html#more-on-lists">Python documentation – More on lists</a></li>
+</ul>
+<hr />
+<h3 id="doc-3-creating-lists">Creating lists</h3>
+<p>A list is an ordered collection (a sequence) of objects and an iterable: its items can be obtained one at a time, in order. Use a list when the number of items or their values may change.</p>
+<ul>
+<li>Items may have different types; related data usually use a consistent type.</li>
+<li>Repeated values are allowed. A list is mutable: its contents can be changed.</li>
+</ul>
+<h4 id="doc-3-basic-creation-list-literals">Basic creation: list literals</h4>
+<p>Place items inside square brackets, separated by commas. Use <code>[]</code> for an empty list.</p>
+<pre><code class="language-text">[item_1, item_2, ...]
+</code></pre>
+<pre><code class="language-python"><span class="n">empty</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="n">empty</span>
+<span class="p">[]</span>
+
+<span class="n">bands</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+
+<span class="n">values</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+</code></pre>
+<h4 id="doc-3-from-another-object-list">From another object: <code>list()</code></h4>
+<p>An iterable is an object that can provide its items one at a time. <code>list()</code> collects those items into a new list. Without an argument, it creates an empty list.</p>
+<pre><code class="language-text">list(iterable)
+
+list()
+</code></pre>
+<pre><code class="language-python"><span class="nb">list</span><span class="p">(</span><span class="s1">'RGB'</span><span class="p">)</span>
+<span class="p">[</span><span class="s1">'R'</span><span class="p">,</span> <span class="s1">'G'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">()</span>
+<span class="p">[]</span>
+</code></pre>
+<h4 id="doc-3-from-a-sequence-of-integers-range">From a sequence of integers: <code>range()</code></h4>
+<p><code>range()</code> creates an ordered, immutable sequence of integers, not a list. Use <code>list()</code> to collect its values into a mutable list.</p>
+<pre><code class="language-text">range(stop)
+
+range(start, stop)
+
+range(start, stop, step)
+</code></pre>
+<ul>
+<li><code>start</code> defaults to <code>0</code>; <code>stop</code> is excluded.</li>
+<li><code>step</code> defaults to <code>1</code>; it cannot be zero. A negative step produces decreasing values.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+</code></pre>
+<h4 id="doc-3-by-combining-or-repeating-lists">By combining or repeating lists</h4>
+<p><code>+</code> joins lists to create a new list. <code>*</code> repeats the items; it does not make independent copies of the items.</p>
+<pre><code class="language-python"><span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'Blue'</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span>
+<span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</code></pre>
+<h4 id="doc-3-from-parts-of-a-string-or-another-list">From parts of a string or another list</h4>
+<p>A string's <code>.split()</code> method returns a list of parts (see Strings and lists). A list slice creates a new list containing selected items.</p>
+<pre><code class="language-python"><span class="s1">'B02,B03,B04'</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+<span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">]</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]</span>
+</code></pre>
+<p>List comprehensions provide another way to create lists after learning loops.</p>
+<hr />
+<h3 id="doc-3-accessing-items">Accessing items</h3>
+<p>List items are accessed by their position, called an index. Indices start at zero; negative indices count from the end. Slicing selects a range of items and creates a new list without changing the original. The stop index is excluded.</p>
+<pre><code class="language-text">items[index]
+
+items[start:stop:step]
+</code></pre>
+<ul>
+<li><code>start</code> – first index (default: beginning for a positive step).</li>
+<li><code>stop</code> – excluded boundary (default: end for a positive step).</li>
+<li><code>step</code> – distance between selected indices (default: <code>1</code>); a negative step reads backwards.</li>
+</ul>
+<pre><code class="language-python"><span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="s1">'Red'</span>
+
+<span class="n">bands</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="s1">'Blue'</span>
+
+<span class="n">bands</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'Blue'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">]</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">bands</span><span class="p">)</span>
+<span class="mi">3</span>
+
+<span class="s1">'Green'</span> <span class="ow">in</span> <span class="n">bands</span>
+<span class="kc">True</span>
+</code></pre>
+<p>An invalid single index raises <code>IndexError</code>.</p>
+<hr />
+<h3 id="doc-3-mutability">Mutability</h3>
+<p>A list is mutable: items can be replaced, added or removed without creating another list. Assign a value to an index to replace an item. Assign a sequence to a slice to replace several items.</p>
+<pre><code class="language-python"><span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'NIR'</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">]</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-list-methods">List methods</h3>
+<p>List methods support common operations on the contents of a list. Methods that modify a list in place generally return <code>None</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.append(item)</code></td>
+<td>Add one item at the end</td>
+</tr>
+<tr>
+<td><code>.extend(iterable)</code></td>
+<td>Add all items from another iterable</td>
+</tr>
+<tr>
+<td><code>.insert(index, item)</code></td>
+<td>Insert before the index</td>
+</tr>
+<tr>
+<td><code>.remove(item)</code></td>
+<td>Remove the first matching item</td>
+</tr>
+<tr>
+<td><code>.pop(index)</code></td>
+<td>Remove and return the item (last by default)</td>
+</tr>
+<tr>
+<td><code>.clear()</code></td>
+<td>Remove all items</td>
+</tr>
+<tr>
+<td><code>.index(item)</code></td>
+<td>Find the index of the first match</td>
+</tr>
+<tr>
+<td><code>.count(item)</code></td>
+<td>Count occurrences</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="n">bands</span>
+<span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'Blue'</span><span class="p">)</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s1">'SWIR1'</span><span class="p">,</span> <span class="s1">'SWIR2'</span><span class="p">])</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">,</span> <span class="s1">'SWIR1'</span><span class="p">,</span> <span class="s1">'SWIR2'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">)</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">,</span> <span class="s1">'SWIR1'</span><span class="p">,</span> <span class="s1">'SWIR2'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">'Blue'</span><span class="p">)</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'SWIR1'</span><span class="p">,</span> <span class="s1">'SWIR2'</span><span class="p">]</span>
+
+<span class="n">last</span> <span class="o">=</span> <span class="n">bands</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+<span class="n">last</span>
+<span class="s1">'SWIR2'</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'SWIR1'</span><span class="p">]</span>
+</code></pre>
+<ul>
+<li><code>.remove()</code> and <code>.index()</code> raise <code>ValueError</code> if the value is absent.</li>
+<li><code>.append()</code> and <code>.extend()</code> modify the list and return <code>None</code>, not the modified list.</li>
+<li>Use <code>del</code> to remove an item by index.</li>
+</ul>
+<pre><code class="language-python"><span class="n">bands</span>
+<span class="p">[</span><span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'SWIR1'</span><span class="p">]</span>
+
+<span class="k">del</span> <span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">bands</span>
+<span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'SWIR1'</span><span class="p">]</span>
+
+<span class="n">bands</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+<span class="n">bands</span>
+<span class="p">[]</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-list-operations-and-built-in-functions">List operations and built-in functions</h3>
+<p>Use <code>len()</code> to count items, <code>sum()</code> to add numbers and <code>min()</code> / <code>max()</code> to find the smallest / largest item.</p>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="mi">4</span>
+
+<span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="mi">70</span>
+
+<span class="nb">min</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="mi">10</span>
+
+<span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="mi">30</span>
+
+<span class="n">values</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mi">2</span>
+
+<span class="n">values</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mi">1</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-sorting-and-reversing">Sorting and reversing</h3>
+<p>Use <code>.sort()</code> to order items in place and <code>.reverse()</code> to reverse their current order. <code>sorted()</code> creates a new list.</p>
+<pre><code class="language-python"><span class="n">values</span>
+<span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+
+<span class="nb">sorted</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+
+<span class="n">values</span>
+<span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+
+<span class="n">values</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+
+<span class="n">values</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+
+<span class="n">values</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+
+<span class="n">values</span>
+<span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+</code></pre>
+<p><code>sorted()</code> returns a new list. <code>.sort()</code> and <code>.reverse()</code> change the existing list and return <code>None</code>.</p>
+<hr />
+<h3 id="doc-3-nested-lists">Nested lists</h3>
+<p>A list can contain objects of different types, including other lists. First select the item that is a list, then use another index to access an item inside it.</p>
+<pre><code class="language-python"><span class="n">image</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Sentinel-2'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]]</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+<span class="s1">'Green'</span>
+</code></pre>
+<p>More than one level of nesting is possible. Each index selects an item from the object selected by the previous index.</p>
+<pre><code class="language-python"><span class="n">image</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Sentinel-2'</span><span class="p">,</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]],</span> <span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'SWIR'</span><span class="p">]]</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]]</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="s1">'Red'</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Blue'</span>
+
+<span class="n">image</span>
+<span class="p">[</span><span class="s1">'Sentinel-2'</span><span class="p">,</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Blue'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">]],</span> <span class="p">[</span><span class="s1">'NIR'</span><span class="p">,</span> <span class="s1">'SWIR'</span><span class="p">]]</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-shared-references-and-copying-lists">Shared references and copying lists</h3>
+<p>Assignment does not copy a list. Two names may refer to exactly the same mutable object. Changing that object through either name is visible through the other name. This is called aliasing and may cause unexpected changes and hidden bugs. The <code>is</code> operator tests whether two names refer to the same object.</p>
+<pre><code class="language-python"><span class="n">original</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="n">alias</span> <span class="o">=</span> <span class="n">original</span>
+
+<span class="n">original</span> <span class="ow">is</span> <span class="n">alias</span>
+<span class="kc">True</span>
+
+<span class="c1"># Change the list through alias.</span>
+<span class="n">alias</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>
+
+<span class="n">alias</span>
+<span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="c1"># The original name refers to the same changed list.</span>
+<span class="n">original</span>
+<span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="c1"># Changing the list through original also affects alias.</span>
+<span class="n">original</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="n">alias</span>
+<span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+</code></pre>
+<p>Use <code>.copy()</code>, <code>list(original)</code> or <code>original[:]</code> to create a separate list. These are shallow copies: the outer list is new, but its items still refer to the same objects.</p>
+<pre><code class="language-python"><span class="n">original</span>
+<span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+
+<span class="n">separate</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">original</span> <span class="ow">is</span> <span class="n">separate</span>
+<span class="kc">False</span>
+
+<span class="n">separate</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">separate</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+
+<span class="n">original</span>
+<span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+</code></pre>
+<p>For nested mutable objects, copying requires additional care (see References and copies).</p>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-dictionaries">Dictionaries</h2>
+<p>Dictionaries store associations between keys and values. They are useful for metadata, lookup tables and named results.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#mapping-types-dict">Python documentation – Mapping types – dict</a></li>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#dictionary-view-objects">Python documentation – Dictionary view objects</a></li>
+<li><a href="https://docs.python.org/3.10/tutorial/datastructures.html#dictionaries">Python documentation – Dictionaries</a></li>
+</ul>
+<hr />
+<h3 id="doc-4-creating-dictionaries">Creating dictionaries</h3>
+<p>A dictionary is an ordered collection of key-value entries (a mapping) and an iterable: it provides its keys one at a time in insertion order. Unlike a list, a value is accessed by its key rather than by its position.</p>
+<ul>
+<li>Keys must be hashable: their hash must remain constant during their lifetime. For now, use strings or integers as keys; values may be any object.</li>
+<li>A key appears only once. If a key occurs more than once, the last value is used.</li>
+<li>Dictionaries are mutable and preserve insertion order (language guarantee since Python 3.7).</li>
+</ul>
+<h4 id="doc-4-basic-creation-dictionary-literals">Basic creation: dictionary literals</h4>
+<p>A colon separates a key from its value. Commas separate key-value pairs. Use <code>{}</code> for an empty dictionary.</p>
+<pre><code class="language-text">{key_1: value_1, key_2: value_2, ...}
+</code></pre>
+<pre><code class="language-python"><span class="n">empty</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="n">empty</span>
+<span class="p">{}</span>
+
+<span class="n">resolution</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+
+<span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B02'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+</code></pre>
+<h4 id="doc-4-from-named-arguments-dict">From named arguments: <code>dict()</code></h4>
+<p>Use this form when keys are strings that can be written as Python argument names. Unlike a literal, the names are not quoted. This form cannot directly express arbitrary keys, e.g. integers or strings containing spaces.</p>
+<pre><code class="language-text">dict(name_1=value_1, name_2=value_2, ...)
+</code></pre>
+<pre><code class="language-python"><span class="n">metadata</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+
+<span class="n">metadata</span>
+<span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+
+<span class="nb">dict</span><span class="p">()</span>
+<span class="p">{}</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-accessing-values">Accessing values</h3>
+<p>Use <code>dictionary[key]</code> to read a value.</p>
+<pre><code class="language-python"><span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+
+<span class="n">resolution</span><span class="p">[</span><span class="s1">'B02'</span><span class="p">]</span>
+<span class="mi">10</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-mutability">Mutability</h3>
+<p>A dictionary is mutable. Assignment to a key replaces an existing value or creates a new entry. These operations change the same dictionary object.</p>
+<pre><code class="language-python"><span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+
+<span class="n">resolution</span><span class="p">[</span><span class="s1">'B04'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># add a new key</span>
+
+<span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="n">resolution</span><span class="p">[</span><span class="s1">'B11'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">30</span>  <span class="c1"># replace a value</span>
+
+<span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">resolution</span><span class="p">)</span>
+<span class="mi">4</span>
+
+<span class="s1">'B02'</span> <span class="ow">in</span> <span class="n">resolution</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="ow">in</span> <span class="n">resolution</span>
+<span class="kc">False</span>
+</code></pre>
+<p>Membership tests keys, not values. An absent key raises <code>KeyError</code> with bracket access. Use <code>.get(key, default)</code> when a missing key is expected.</p>
+<pre><code class="language-python"><span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="n">resolution</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'B99'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="kc">True</span>
+
+<span class="n">resolution</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'B99'</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="o">-</span><span class="mi">1</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-dictionary-methods">Dictionary methods</h3>
+<p>Dictionary methods read, add, remove or copy entries.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.get(key, default)</code></td>
+<td>Read a value or return a default</td>
+</tr>
+<tr>
+<td><code>.update(other)</code></td>
+<td>Add or replace entries</td>
+</tr>
+<tr>
+<td><code>.pop(key)</code></td>
+<td>Remove a key and return its value</td>
+</tr>
+<tr>
+<td><code>.clear()</code></td>
+<td>Remove all entries</td>
+</tr>
+<tr>
+<td><code>.copy()</code></td>
+<td>Create a shallow copy</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="n">resolution</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'B08'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">})</span>
+
+<span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B08'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="n">removed</span> <span class="o">=</span> <span class="n">resolution</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'B03'</span><span class="p">)</span>
+
+<span class="n">removed</span>
+<span class="mi">10</span>
+
+<span class="s1">'B03'</span> <span class="ow">in</span> <span class="n">resolution</span>
+<span class="kc">False</span>
+
+<span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B08'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+</code></pre>
+<p>Use <code>del</code> to remove an entry without returning its value.</p>
+<pre><code class="language-python"><span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B08'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="k">del</span> <span class="n">resolution</span><span class="p">[</span><span class="s1">'B04'</span><span class="p">]</span>
+
+<span class="n">resolution</span>
+<span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">'B08'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+
+<span class="n">resolution</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+<span class="n">resolution</span>
+<span class="p">{}</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-keys-values-and-entries">Keys, values and entries</h3>
+<p>The methods <code>.keys()</code>, <code>.values()</code> and <code>.items()</code> provide access to parts of a dictionary. They return view objects, not lists. A view reflects the current contents of the dictionary; use <code>list()</code> if you need a separate list of the current items.</p>
+<pre><code class="language-python"><span class="n">resolution</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'B02'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">resolution</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">'B11'</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">resolution</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">resolution</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span class="p">[(</span><span class="s1">'B02'</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="s1">'B11'</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]</span>
+</code></pre>
+<p>Each entry is represented by a pair of objects in parentheses (a tuple: an immutable ordered group of values). The details of live views and separate lists are covered in the Dictionary views guide.</p>
+<hr />
+<h3 id="doc-4-nested-dictionaries">Nested dictionaries</h3>
+<p>A dictionary can contain another dictionary or a list as a value. Use successive keys or indices to access the nested objects.</p>
+<pre><code class="language-python"><span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'S2'</span><span class="p">,</span> <span class="s1">'shape'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">},</span> <span class="s1">'bands'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">]}</span>
+
+<span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor'</span><span class="p">]</span>
+<span class="s1">'S2'</span>
+
+<span class="n">metadata</span><span class="p">[</span><span class="s1">'shape'</span><span class="p">]</span>
+<span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+
+<span class="n">metadata</span><span class="p">[</span><span class="s1">'shape'</span><span class="p">][</span><span class="s1">'rows'</span><span class="p">]</span>
+<span class="mi">800</span>
+
+<span class="n">metadata</span><span class="p">[</span><span class="s1">'bands'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="s1">'B02'</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-shared-references-and-copying-dictionaries">Shared references and copying dictionaries</h3>
+<p>Assignment does not create a new dictionary. Changes made through one name are visible through any other name referring to the same object. Use <code>.copy()</code> or <code>dict(original)</code> to create a separate outer dictionary.</p>
+<pre><code class="language-python"><span class="n">original</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+
+<span class="n">alias</span> <span class="o">=</span> <span class="n">original</span>
+
+<span class="n">alias</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">900</span>
+
+<span class="c1"># Both names refer to the same dictionary.</span>
+<span class="n">original</span>
+<span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">900</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+
+<span class="n">separate</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">separate</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">500</span>
+
+<span class="n">separate</span>
+<span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+
+<span class="c1"># The original dictionary is unchanged.</span>
+<span class="n">original</span>
+<span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">900</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+</code></pre>
+<p>This is a shallow copy. Nested mutable objects may still be shared.</p>
+</section>
+<section id="doc-5">
+<h2 id="doc-5-tuples">Tuples</h2>
+<p>Tuples represent ordered groups of values whose item references cannot be changed.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/tutorial/datastructures.html#tuples-and-sequences">Python documentation – Tuples and sequences</a></li>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#tuple">Python documentation – tuple()</a></li>
+<li><a href="https://docs.python.org/3.10/reference/simple_stmts.html#assignment-statements">Python documentation – Assignment statements</a></li>
+</ul>
+<hr />
+<h3 id="doc-5-creating-tuples">Creating tuples</h3>
+<p>A tuple is an ordered collection (a sequence) and an iterable: its items can be obtained one at a time, in order. It is immutable: its item references cannot be changed after creation. Use tuples for fixed groups of values, such as coordinates or image dimensions.</p>
+<h4 id="doc-5-basic-creation-tuple-literals">Basic creation: tuple literals</h4>
+<ul>
+<li>Commas create a tuple; parentheses usually group its items.</li>
+<li>A one-item tuple needs a trailing comma: <code>(10,)</code>. <code>(10)</code> is an integer.</li>
+<li>Use <code>()</code> for an empty tuple.</li>
+</ul>
+<pre><code class="language-text">(item_1, item_2, ...)
+</code></pre>
+<pre><code class="language-python"><span class="p">()</span>
+<span class="p">()</span>
+
+<span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mi">450000</span><span class="p">,</span> <span class="mi">5500000</span><span class="p">)</span>
+
+<span class="n">point</span>
+<span class="p">(</span><span class="mi">450000</span><span class="p">,</span> <span class="mi">5500000</span><span class="p">)</span>
+
+<span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="n">shape</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="p">(</span><span class="mi">10</span><span class="p">,)</span>
+<span class="p">(</span><span class="mi">10</span><span class="p">,)</span>
+
+<span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mi">10</span>
+</code></pre>
+<h4 id="doc-5-from-another-object-tuple">From another object: <code>tuple()</code></h4>
+<p>An iterable is an object that provides successive items. Use <code>tuple()</code> to collect items from an iterable into a tuple, e.g. to prevent replacing or adding items. Without an argument, it creates an empty tuple.</p>
+<pre><code class="language-text">tuple(iterable)
+
+tuple()
+</code></pre>
+<pre><code class="language-python"><span class="nb">tuple</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+<span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="nb">tuple</span><span class="p">(</span><span class="s1">'RGB'</span><span class="p">)</span>
+<span class="p">(</span><span class="s1">'R'</span><span class="p">,</span> <span class="s1">'G'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">)</span>
+
+<span class="nb">tuple</span><span class="p">()</span>
+<span class="p">()</span>
+</code></pre>
+<p>Use <code>list()</code> to convert a tuple to a mutable list.</p>
+<pre><code class="language-python"><span class="n">shape</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</code></pre>
+<h4 id="doc-5-by-combining-or-repeating-tuples">By combining or repeating tuples</h4>
+<p>Use <code>+</code> to concatenate tuples and <code>*</code> to repeat their items.</p>
+<pre><code class="language-python"><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">30</span><span class="p">,)</span>
+<span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="p">(</span><span class="mi">0</span><span class="p">,)</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-accessing-items-and-tuple-operations">Accessing items and tuple operations</h3>
+<p>Tuples support the same indexing, slicing and membership operations as lists. Indices start at zero and negative indices count from the end. A slice excludes its stop index and returns a tuple.</p>
+<pre><code class="language-python"><span class="n">shape</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="mi">800</span>
+
+<span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="mi">3</span>
+
+<span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+<span class="mi">3</span>
+
+<span class="mi">800</span> <span class="ow">in</span> <span class="n">shape</span>
+<span class="kc">True</span>
+
+<span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mi">2</span>
+
+<span class="n">shape</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="mi">1</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-immutability">Immutability</h3>
+<p>Tuple items cannot be replaced, added or removed. Assigning a value to an index raises <code>TypeError</code>.</p>
+<pre><code class="language-python"><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">900</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="s1">'tuple'</span> <span class="nb">object</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">support</span> <span class="n">item</span> <span class="n">assignment</span>
+</code></pre>
+<p>Concatenation creates a new tuple; the original tuple is unchanged.</p>
+<pre><code class="language-python"><span class="n">shape</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="n">extended</span> <span class="o">=</span> <span class="n">shape</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="p">,)</span>
+
+<span class="n">extended</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">shape</span>
+<span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<p>An object inside a tuple may itself be mutable. A tuple cannot replace that object, but the object may change independently.</p>
+<pre><code class="language-python"><span class="n">image</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Sentinel-2'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">])</span>
+
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'Blue'</span><span class="p">)</span>
+
+<span class="n">image</span>
+<span class="p">(</span><span class="s1">'Sentinel-2'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">])</span>
+</code></pre>
+<p>The second item is still the same list. Only the contents of that list changed.</p>
+<hr />
+<h3 id="doc-5-choosing-a-list-or-a-tuple">Choosing a list or a tuple</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>List</th>
+<th>Tuple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax</td>
+<td><code>[10, 20]</code></td>
+<td><code>(10, 20)</code></td>
+</tr>
+<tr>
+<td>Ordered and indexed</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Can the same value occur more than once?</td>
+<td>Yes, e.g. <code>[10, 10]</code></td>
+<td>Yes, e.g. <code>(10, 10)</code></td>
+</tr>
+<tr>
+<td>Replace, add or remove items</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Changing collection</td>
+<td>Fixed group of values</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="doc-6">
+<h2 id="doc-6-collections-and-iterables">Collections and iterables</h2>
+<p>Python offers several types for storing or providing groups of values. This guide introduces the terms used to describe them before discussing individual types. It does not require knowledge of loops.</p>
+<ul>
+<li><a href="https://docs.python.org/3/glossary.html#term-iterable">Python glossary – Iterable</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html">Python documentation – Built-in types</a></li>
+</ul>
+<hr />
+<h3 id="doc-6-collections-sequences-and-mappings">Collections, sequences and mappings</h3>
+<p>A collection groups objects. A sequence is an ordered collection with positions (indices), for example a string, a list or a tuple. A string is a sequence of characters and can be treated as a collection in this sense. A mapping associates keys with values; a dictionary is a mapping. A set contains unique items without a guaranteed positional order.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Kind</th>
+<th>Order</th>
+<th>Mutable</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str</code></td>
+<td>Text sequence</td>
+<td>Character order</td>
+<td>No</td>
+<td><code>'RGB'</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>Sequence</td>
+<td>Item order</td>
+<td>Yes</td>
+<td><code>[10, 20]</code></td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td>Mapping</td>
+<td>Insertion order</td>
+<td>Yes</td>
+<td><code>{'rows': 800}</code></td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td>Sequence</td>
+<td>Item order</td>
+<td>No</td>
+<td><code>(10, 20)</code></td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Set</td>
+<td>No guaranteed order</td>
+<td>Yes</td>
+<td><code>{10, 20}</code></td>
+</tr>
+</tbody>
+</table>
+<p>An integer or a floating-point number represents a single numeric value, not a collection of items.</p>
+<hr />
+<h3 id="doc-6-iterable-objects">Iterable objects</h3>
+<p>An iterable is an object from which Python can obtain successive items. Strings, lists, dictionaries, tuples, sets and integer ranges are iterable. An iterable need not store all of its items in memory; for example, a <code>range</code> represents its integers compactly.</p>
+<p>The built-in <code>list()</code> function collects the items of an iterable into a list. This allows us to see the items without using a loop. A string provides characters and a dictionary provides keys by default.</p>
+<pre><code class="language-python"><span class="nb">list</span><span class="p">(</span><span class="s1">'RGB'</span><span class="p">)</span>
+<span class="p">[</span><span class="s1">'R'</span><span class="p">,</span> <span class="s1">'G'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">({</span><span class="s1">'rows'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">})</span>
+<span class="p">[</span><span class="s1">'rows'</span><span class="p">,</span> <span class="s1">'cols'</span><span class="p">]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="s1">'int'</span> <span class="nb">object</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">iterable</span>
+</code></pre>
+<p>An iterable is not necessarily a sequence: a dictionary is iterable, but its entries are accessed by keys, not indices. An iterator is an object that supplies the next item and tracks progress; it is discussed in the advanced iteration guide.</p>
+<hr />
+<h3 id="doc-6-mutability">Mutability</h3>
+<p>A mutable object can change its contents after creation. An immutable object cannot. Changing a variable to refer to another object is not the same as modifying the original object.</p>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>
+
+<span class="n">values</span>
+<span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+</code></pre>
+<p>The list itself changed. In contrast, a string does not allow replacement of a character.</p>
+<pre><code class="language-python"><span class="n">label</span> <span class="o">=</span> <span class="s1">'Red'</span>
+
+<span class="n">label</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'B'</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="s1">'str'</span> <span class="nb">object</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">support</span> <span class="n">item</span> <span class="n">assignment</span>
+</code></pre>
+<p>The name <code>label</code> can still be assigned another string.</p>
+<pre><code class="language-python"><span class="n">label</span> <span class="o">=</span> <span class="s1">'Blue'</span>
+
+<span class="n">label</span>
+<span class="s1">'Blue'</span>
+</code></pre>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

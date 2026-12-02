@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python lab01</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Arithmetic operators</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-operators">Operators</a></li>
+<li class="level-3"><a href="#doc-1-examples">Examples</a></li>
+<li class="level-3"><a href="#doc-1-quotient-and-remainder">Quotient and remainder</a></li>
+<li class="level-3"><a href="#doc-1-operator-precedence">Operator precedence</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Variables</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-naming-requirements-and-conventions">Naming requirements and conventions</a></li>
+<li class="level-3"><a href="#doc-2-assignment">Assignment</a></li>
+<li class="level-3"><a href="#doc-2-reassignment">Reassignment</a></li>
+<li class="level-3"><a href="#doc-2-augmented-assignment">Augmented assignment</a></li>
+<li class="level-3"><a href="#doc-2-constants">Constants</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Basic built-in functions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-calling-functions">Calling functions</a></li>
+<li class="level-3"><a href="#doc-3-displaying-values-print">Displaying values – print()</a></li>
+<li class="level-3"><a href="#doc-3-converting-values-between-data-types">Converting values between data types</a></li>
+<li class="level-3"><a href="#doc-3-performing-numeric-calculations">Performing numeric calculations</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Basic data types</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-types">Types</a></li>
+<li class="level-3"><a href="#doc-4-inspecting-types">Inspecting types</a></li>
+<li class="level-3"><a href="#doc-4-numeric-literals">Numeric literals</a></li>
+<li class="level-3"><a href="#doc-4-dynamic-typing">Dynamic typing</a></li>
+<li class="level-3"><a href="#doc-4-mutability">Mutability</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Comparison and logical operators</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-comparison-operators">Comparison operators</a></li>
+<li class="level-4"><a href="#doc-5-assignment-vs-comparison">Assignment vs comparison</a></li>
+<li class="level-3"><a href="#doc-5-logical-operators">Logical operators</a></li>
+<li class="level-4"><a href="#doc-5-combining-comparisons">Combining comparisons</a></li>
+<li class="level-4"><a href="#doc-5-operator-precedence">Operator precedence</a></li>
+<li class="level-4"><a href="#doc-5-chained-comparisons">Chained comparisons</a></li>
+<li class="level-3"><a href="#doc-5-assigning-boolean-values">Assigning Boolean values</a></li>
+<li class="level-3"><a href="#doc-5-truth-values">Truth values</a></li>
+<li class="level-3"><a href="#doc-5-short-circuit-evaluation">Short-circuit evaluation</a></li>
+<li class="level-3"><a href="#doc-5-identity-and-none">Identity and None</a></li>
+<li class="level-3"><a href="#doc-5-floating-point-comparisons">Floating-point comparisons</a></li>
+<li class="level-4"><a href="#doc-5-the-problem">The problem</a></li>
+<li class="level-4"><a href="#doc-5-comparing-with-a-tolerance">Comparing with a tolerance</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Python lab01</h1>
+        <section id="doc-1">
+<h2 id="doc-1-arithmetic-operators">Arithmetic operators</h2>
+<p>Arithmetic operators perform calculations on numeric values. This guide covers basic arithmetic, division with a remainder and the order in which operations are evaluated.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/reference/expressions.html#binary-arithmetic-operations">Python documentation – Arithmetic operations</a></li>
+<li><a href="https://docs.python.org/3.10/reference/expressions.html#operator-precedence">Python documentation – Operator precedence</a></li>
+</ul>
+<hr />
+<h3 id="doc-1-operators">Operators</h3>
+<p>An operator combines operands (values or expressions) to calculate a result. The following operators work with integers and floating-point numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Operation</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td><code>7 + 3</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraction</td>
+<td><code>7 - 3</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplication</td>
+<td><code>7 * 3</code></td>
+<td><code>21</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Division</td>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Floor division</td>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Modulo (remainder)</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Exponentiation</td>
+<td><code>2 ** 3</code></td>
+<td><code>8</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="doc-1-examples">Examples</h3>
+<p>Evaluate each expression to see the result of the corresponding operation.</p>
+<pre><code class="language-python"><span class="mi">12</span> <span class="o">+</span> <span class="mi">5</span>
+<span class="mi">17</span>
+
+<span class="mi">12</span> <span class="o">-</span> <span class="mi">5</span>
+<span class="mi">7</span>
+
+<span class="mi">12</span> <span class="o">*</span> <span class="mi">5</span>
+<span class="mi">60</span>
+
+<span class="mi">12</span> <span class="o">/</span> <span class="mi">5</span>
+<span class="mf">2.4</span>
+
+<span class="mi">12</span> <span class="o">//</span> <span class="mi">5</span>
+<span class="mi">2</span>
+
+<span class="mi">12</span> <span class="o">%</span> <span class="mi">5</span>
+<span class="mi">2</span>
+
+<span class="mi">12</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="mi">144</span>
+</code></pre>
+<ul>
+<li>For <code>int</code> and <code>float</code> operands, <code>/</code> returns a floating-point number, even when the division is exact.</li>
+<li><code>//</code> rounds the quotient down towards negative infinity. With integer operands, the result is an integer.</li>
+<li><code>%</code> gives the remainder associated with floor division. For integer operands, <code>dividend == quotient * divisor + remainder</code>.</li>
+<li>Division, floor division and modulo with a zero divisor raise <code>ZeroDivisionError</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="mi">12</span> <span class="o">/</span> <span class="mi">3</span>
+<span class="mf">4.0</span>
+
+<span class="o">-</span><span class="mi">7</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="o">-</span><span class="mi">4</span>
+
+<span class="o">-</span><span class="mi">7</span> <span class="o">%</span> <span class="mi">2</span>
+<span class="mi">1</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-quotient-and-remainder">Quotient and remainder</h3>
+<p>Use floor division and modulo together to divide a positive integer into complete groups and find the remaining items. For example, divide 105 image rows into blocks of 20 rows.</p>
+<pre><code class="language-python"><span class="mi">105</span> <span class="o">//</span> <span class="mi">20</span>
+<span class="mi">5</span>
+
+<span class="mi">105</span> <span class="o">%</span> <span class="mi">20</span>
+<span class="mi">5</span>
+
+<span class="mi">100</span> <span class="o">//</span> <span class="mi">20</span>
+<span class="mi">5</span>
+
+<span class="mi">100</span> <span class="o">%</span> <span class="mi">20</span>
+<span class="mi">0</span>
+</code></pre>
+<p>The first image has five complete blocks and five remaining rows. The second has five complete blocks and no remaining rows.</p>
+<hr />
+<h3 id="doc-1-operator-precedence">Operator precedence</h3>
+<ul>
+<li>Parentheses control the order of operations.</li>
+<li>Exponentiation precedes multiplication and division. Consecutive exponentiation operators group from right to left (<code>2 ** 3 ** 2</code> means <code>2 ** (3 ** 2)</code>).</li>
+<li>Multiplication, division, floor division and modulo precede addition and subtraction.</li>
+</ul>
+<pre><code class="language-python"><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span>
+<span class="mi">14</span>
+
+<span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span>
+<span class="mi">20</span>
+
+<span class="mi">2</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="mi">18</span>
+
+<span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="mi">4</span>
+
+<span class="o">-</span><span class="mi">2</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="o">-</span><span class="mi">4</span>
+</code></pre>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-variables">Variables</h2>
+<p>A variable is a name bound to an object. Variables allow values and intermediate results to be stored, reused and updated.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#identifiers">Python documentation – Identifiers</a></li>
+<li><a href="https://docs.python.org/3.10/reference/simple_stmts.html#assignment-statements">Python documentation – Assignment statements</a></li>
+<li><a href="https://peps.python.org/pep-0008/#naming-conventions">PEP 8 – Naming conventions</a></li>
+</ul>
+<hr />
+<h3 id="doc-2-naming-requirements-and-conventions">Naming requirements and conventions</h3>
+<ul>
+<li>Requirements are defined by the Python language.</li>
+<li>Conventions are recommended coding practices.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Good example</th>
+<th>Bad example</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start with a letter or an underscore</td>
+<td><code>band2</code>, <code>_band</code></td>
+<td><code>2band</code></td>
+<td><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#identifiers">Requirement</a></td>
+</tr>
+<tr>
+<td>Use letters, digits and underscores; no spaces or hyphens</td>
+<td><code>pixel_size</code></td>
+<td><code>pixel size</code>, <code>pixel-size</code></td>
+<td><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#identifiers">Requirement</a></td>
+</tr>
+<tr>
+<td>Do not use reserved keywords</td>
+<td><code>class_id</code></td>
+<td><code>class</code></td>
+<td><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#keywords">Requirement</a></td>
+</tr>
+<tr>
+<td>Match the case of the defined name</td>
+<td><code>rows = 800; rows</code></td>
+<td><code>rows = 800; Rows</code></td>
+<td><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#identifiers">Requirement</a></td>
+</tr>
+<tr>
+<td>Use only ASCII characters in names (<code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>_</code>)</td>
+<td><code>height</code>, <code>sigma</code></td>
+<td><code>wysokość</code>, <code>σ</code></td>
+<td><a href="https://peps.python.org/pep-3131/#policy-specification">Convention</a></td>
+</tr>
+<tr>
+<td>Use <code>snake_case</code> for variables</td>
+<td><code>pixel_size</code></td>
+<td><code>pixelSize</code>, <code>PixelSize</code></td>
+<td><a href="https://peps.python.org/pep-0008/#function-and-variable-names">Convention</a></td>
+</tr>
+<tr>
+<td>Use <code>UPPER_CASE</code> for constants</td>
+<td><code>BYTES_PER_MIB</code></td>
+<td><code>bytes_per_mib</code></td>
+<td><a href="https://peps.python.org/pep-0008/#constants">Convention</a></td>
+</tr>
+<tr>
+<td>Avoid single-letter names <code>l</code>, <code>O</code> and <code>I</code></td>
+<td><code>length</code></td>
+<td><code>l</code></td>
+<td><a href="https://peps.python.org/pep-0008/#names-to-avoid">Convention</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Python allows non-ASCII identifiers, but use <code>ASCII-only</code> names in this course.</li>
+<li>The Python standard library uses ASCII-only identifiers (PEP 3131 policy).</li>
+<li>Use descriptive English names.</li>
+<li>Avoid names of built-in functions and types, such as <code>sum</code>, <code>round</code> and <code>int</code>.</li>
+</ul>
+<hr />
+<h3 id="doc-2-assignment">Assignment</h3>
+<p>General syntax: <code>name = expression</code>. Python evaluates the expression and binds the name to the resulting object.</p>
+<ul>
+<li><code>=</code> assigns a value to a variable name.</li>
+<li>Define a variable before using it.</li>
+</ul>
+<pre><code class="language-python"><span class="n">rows</span> <span class="o">=</span> <span class="mi">800</span>
+
+<span class="n">cols</span> <span class="o">=</span> <span class="mi">1000</span>
+
+<span class="n">pixel_size</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">rows</span> <span class="o">*</span> <span class="n">cols</span>
+<span class="mi">800000</span>
+
+<span class="n">pixel_size</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="mi">100</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-reassignment">Reassignment</h3>
+<p>Assigning a new value to an existing name changes the object to which that name refers.</p>
+<pre><code class="language-python"><span class="n">bands</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">bands</span> <span class="o">=</span> <span class="mi">9</span>
+
+<span class="n">bands</span>
+<span class="mi">9</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-augmented-assignment">Augmented assignment</h3>
+<p>An augmented assignment combines an operation with assignment. For numbers, it calculates a new value and binds the same name to that result. Mutable objects may instead be modified in place.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Example</th>
+<th>Equivalent for numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+=</code></td>
+<td><code>x += 2</code></td>
+<td><code>x = x + 2</code></td>
+</tr>
+<tr>
+<td><code>-=</code></td>
+<td><code>x -= 2</code></td>
+<td><code>x = x - 2</code></td>
+</tr>
+<tr>
+<td><code>*=</code></td>
+<td><code>x *= 2</code></td>
+<td><code>x = x * 2</code></td>
+</tr>
+<tr>
+<td><code>/=</code></td>
+<td><code>x /= 2</code></td>
+<td><code>x = x / 2</code></td>
+</tr>
+<tr>
+<td><code>//=</code></td>
+<td><code>x //= 2</code></td>
+<td><code>x = x // 2</code></td>
+</tr>
+<tr>
+<td><code>%=</code></td>
+<td><code>x %= 2</code></td>
+<td><code>x = x % 2</code></td>
+</tr>
+<tr>
+<td><code>**=</code></td>
+<td><code>x **= 2</code></td>
+<td><code>x = x ** 2</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="n">rows</span> <span class="o">=</span> <span class="mi">800</span>
+
+<span class="n">cols</span> <span class="o">=</span> <span class="mi">1000</span>
+
+<span class="n">bands</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">bytes_per_pixel</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="n">image_size</span> <span class="o">=</span> <span class="n">rows</span> <span class="o">*</span> <span class="n">cols</span> <span class="o">*</span> <span class="n">bands</span> <span class="o">*</span> <span class="n">bytes_per_pixel</span>
+
+<span class="n">image_size</span>
+<span class="mi">4800000</span>
+
+<span class="n">image_size</span> <span class="o">/=</span> <span class="mi">1024</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="n">image_size</span>
+<span class="mf">4.57763671875</span>
+</code></pre>
+<p>The original size is in bytes (without file metadata or compression). Dividing by <code>1024 ** 2</code> converts bytes to mebibytes (MiB); one megabyte (MB) is 1,000,000 bytes.</p>
+<hr />
+<h3 id="doc-2-constants">Constants</h3>
+<ul>
+<li>Use <code>UPPER_CASE</code> for values intended to remain constant.</li>
+<li>Python does not enforce this convention.</li>
+</ul>
+<pre><code class="language-python"><span class="n">BYTES_PER_MIB</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="mi">4800000</span> <span class="o">/</span> <span class="n">BYTES_PER_MIB</span>
+<span class="mf">4.57763671875</span>
+</code></pre>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-basic-built-in-functions">Basic built-in functions</h2>
+<p>Built-in functions perform common operations such as displaying values, converting types and calculating numeric results. They are available without imports.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/library/functions.html">Python documentation – Built-in functions</a></li>
+<li><a href="https://docs.python.org/3.10/library/functions.html#print">Python documentation – print()</a></li>
+</ul>
+<hr />
+<h3 id="doc-3-calling-functions">Calling functions</h3>
+<ul>
+<li>Built-in functions are available without importing modules.</li>
+<li>A function performs an operation and returns a result (possibly <code>None</code>).</li>
+</ul>
+<pre><code class="language-text">function_name(argument_1, argument_2, ...)
+</code></pre>
+<ul>
+<li><code>function_name</code> – name of the function.</li>
+<li>Arguments – values passed to the function, separated by commas.</li>
+<li>Depending on the function, a call may require no arguments, one argument or multiple arguments.</li>
+</ul>
+<hr />
+<h3 id="doc-3-displaying-values-print">Displaying values – print()</h3>
+<p>Use <code>print()</code> to display text, variable values and calculation results.</p>
+<pre><code class="language-python"><span class="n">resolution</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Resolution:'</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="s1">'m'</span><span class="p">)</span>
+<span class="n">Resolution</span><span class="p">:</span> <span class="mi">10</span> <span class="n">m</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+<span class="mi">200</span>
+</code></pre>
+<ul>
+<li><code>print()</code> converts its arguments to text for display.</li>
+<li>By default, arguments are separated by a space and each call ends with a newline (<code>\n</code>).</li>
+<li><code>sep</code> changes the separator between arguments; <code>end</code> changes what is printed after the last argument.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">', '</span><span class="p">)</span>
+<span class="n">Red</span><span class="p">,</span> <span class="n">Green</span><span class="p">,</span> <span class="n">Blue</span>
+
+<span class="n">resolution</span>
+<span class="mi">10</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Resolution:'</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' m</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">Resolution</span><span class="p">:</span> <span class="mi">10</span> <span class="n">m</span>
+</code></pre>
+<ul>
+<li>Use <code>end=''</code> to suppress the final newline. The next output then starts on the same line.</li>
+<li><code>print()</code> displays values but returns <code>None</code>, not the displayed text.</li>
+</ul>
+<pre><code class="language-python"><span class="n">result</span> <span class="o">=</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'Red'</span><span class="p">)</span>
+<span class="n">Red</span>
+
+<span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="kc">True</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-converting-values-between-data-types">Converting values between data types</h3>
+<p>Conversion functions construct values of the requested type when the input supports the conversion. Invalid input may raise an exception.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Operation</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int()</code></td>
+<td>Convert to integer</td>
+<td><code>int('10')</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>float()</code></td>
+<td>Convert to float</td>
+<td><code>float('10.5')</code></td>
+<td><code>10.5</code></td>
+</tr>
+<tr>
+<td><code>str()</code></td>
+<td>Convert to string</td>
+<td><code>str(10)</code></td>
+<td><code>'10'</code></td>
+</tr>
+<tr>
+<td><code>bool()</code></td>
+<td>Convert to Boolean</td>
+<td><code>bool(0)</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="nb">int</span><span class="p">(</span><span class="mf">3.9</span><span class="p">)</span>
+<span class="mi">3</span>
+
+<span class="nb">int</span><span class="p">(</span><span class="o">-</span><span class="mf">3.9</span><span class="p">)</span>
+<span class="o">-</span><span class="mi">3</span>
+
+<span class="nb">float</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mf">10.0</span>
+
+<span class="nb">bool</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span>
+<span class="kc">True</span>
+
+<span class="nb">bool</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+<span class="kc">False</span>
+
+<span class="nb">bool</span><span class="p">(</span><span class="s1">'False'</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre>
+<ul>
+<li><code>int()</code> truncates a floating-point number towards zero.</li>
+<li><code>bool()</code> returns <code>False</code> for zero, an empty string and <code>None</code>.</li>
+<li>A non-empty string is true, regardless of its text.</li>
+</ul>
+<hr />
+<h3 id="doc-3-performing-numeric-calculations">Performing numeric calculations</h3>
+<p>The following functions perform common numeric calculations without additional imports.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abs()</code></td>
+<td>Calculate an absolute value</td>
+</tr>
+<tr>
+<td><code>round()</code></td>
+<td>Round a number</td>
+</tr>
+<tr>
+<td><code>pow()</code></td>
+<td>Raise a number to a power</td>
+</tr>
+<tr>
+<td><code>divmod()</code></td>
+<td>Calculate the floor quotient and remainder</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="nb">abs</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="mf">2.5</span>
+
+<span class="nb">round</span><span class="p">(</span><span class="mf">12.3456</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="mf">12.35</span>
+
+<span class="nb">round</span><span class="p">(</span><span class="mf">12.3456</span><span class="p">)</span>
+<span class="mi">12</span>
+
+<span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="mi">8</span>
+
+<span class="nb">divmod</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<p><code>divmod()</code> returns the floor quotient and remainder together as a pair (a tuple; see Tuples).</p>
+<p><code>round()</code> rounds exact halfway cases to the nearest even value. Floating-point representation can affect rounding.</p>
+<pre><code class="language-python"><span class="nb">round</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="mi">2</span>
+
+<span class="nb">round</span><span class="p">(</span><span class="mf">3.5</span><span class="p">)</span>
+<span class="mi">4</span>
+</code></pre>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-basic-data-types">Basic data types</h2>
+<p>A data type determines the values an object can represent and the operations it supports. This guide introduces the basic scalar types and how to inspect them.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html">Python documentation – Built-in types</a></li>
+<li><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#numeric-literals">Python documentation – Numeric literals</a></li>
+</ul>
+<hr />
+<h3 id="doc-4-types">Types</h3>
+<p>The following types represent integer numbers, approximate real numbers, logical values, text and the absence of a value. String literals use matching single quotes, double quotes or triple quotes. A quoted numeric value is text.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>Integer</td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Floating-point number</td>
+<td><code>10.5</code></td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>Boolean value</td>
+<td><code>True</code>, <code>False</code></td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>String (text)</td>
+<td><code>'Sentinel-2'</code></td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td>Type of <code>None</code> (absence of a meaningful value)</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="doc-4-inspecting-types">Inspecting types</h3>
+<p><code>type()</code> returns the type of an object.</p>
+<pre><code class="language-python"><span class="n">rows</span> <span class="o">=</span> <span class="mi">800</span>
+
+<span class="n">resolution</span> <span class="o">=</span> <span class="mf">10.0</span>
+
+<span class="n">valid</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">sensor</span> <span class="o">=</span> <span class="s1">'Sentinel-2'</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">int</span><span class="s1">'&gt;</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">resolution</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">float</span><span class="s1">'&gt;</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">bool</span><span class="s1">'&gt;</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">sensor</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">str</span><span class="s1">'&gt;</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">NoneType</span><span class="s1">'&gt;</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-numeric-literals">Numeric literals</h3>
+<ul>
+<li>Use <code>_</code> to group digits for readability.</li>
+<li>Use scientific notation for very small or large floating-point numbers.</li>
+</ul>
+<pre><code class="language-python"><span class="mi">1_000_000</span>
+<span class="mi">1000000</span>
+
+<span class="mf">1e6</span>
+<span class="mf">1000000.0</span>
+
+<span class="mf">2.5e-3</span>
+<span class="mf">0.0025</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-dynamic-typing">Dynamic typing</h3>
+<ul>
+<li>Objects have types.</li>
+<li>A variable name can refer to objects of different types.</li>
+</ul>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">int</span><span class="s1">'&gt;</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mf">10.5</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">float</span><span class="s1">'&gt;</span>
+</code></pre>
+<hr />
+<h3 id="doc-4-mutability">Mutability</h3>
+<p>The types introduced in this guide are immutable. An immutable object cannot change its value after creation. An assignment can instead bind a name to another object.</p>
+<pre><code class="language-python"><span class="n">rows</span> <span class="o">=</span> <span class="mi">800</span>
+
+<span class="n">original_rows</span> <span class="o">=</span> <span class="n">rows</span>
+
+<span class="n">rows</span> <span class="o">+=</span> <span class="mi">200</span>
+
+<span class="n">rows</span>
+<span class="mi">1000</span>
+
+<span class="n">original_rows</span>
+<span class="mi">800</span>
+</code></pre>
+<p>The name <code>rows</code> now refers to a different integer. The original integer has not changed. Lists and dictionaries, introduced in separate guides, are mutable collections.</p>
+</section>
+<section id="doc-5">
+<h2 id="doc-5-comparison-and-logical-operators">Comparison and logical operators</h2>
+<p>Comparison operators test relationships between values. Logical operators combine or negate conditions. These operations are used to make decisions in programs.</p>
+<ul>
+<li><a href="https://docs.python.org/3/reference/expressions.html#comparisons">Python documentation – Comparisons</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#boolean-operations">Python documentation – Boolean operations</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#truth-value-testing">Python documentation – Truth value testing</a></li>
+<li><a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python documentation – Floating-point arithmetic</a></li>
+</ul>
+<hr />
+<h3 id="doc-5-comparison-operators">Comparison operators</h3>
+<p>Comparisons test equality or ordering of values.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Equal to</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>Not equal to</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Less than</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Less than or equal to</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Greater than</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Greater than or equal to</td>
+</tr>
+</tbody>
+</table>
+<p>Comparisons of basic scalar values return <code>True</code> or <code>False</code>.</p>
+<pre><code class="language-python"><span class="mi">10</span> <span class="o">==</span> <span class="mf">10.0</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="o">!=</span> <span class="mi">20</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="o">&lt;</span> <span class="mi">20</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="o">&lt;=</span> <span class="mi">10</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="o">&gt;</span> <span class="mi">20</span>
+<span class="kc">False</span>
+
+<span class="mi">10</span> <span class="o">&gt;=</span> <span class="mi">10</span>
+<span class="kc">True</span>
+</code></pre>
+<h4 id="doc-5-assignment-vs-comparison">Assignment vs comparison</h4>
+<ul>
+<li><code>=</code> assigns a value.</li>
+<li><code>==</code> compares two values.</li>
+</ul>
+<pre><code class="language-python"><span class="n">resolution</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">resolution</span> <span class="o">==</span> <span class="mi">10</span>
+<span class="kc">True</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-logical-operators">Logical operators</h3>
+<p>Logical operators combine truth values or negate a condition.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning (for Boolean operands)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and</code></td>
+<td>Both operands are true</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>At least one operand is true</td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>Reverses the truth value</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="kc">True</span> <span class="ow">and</span> <span class="kc">False</span>
+<span class="kc">False</span>
+
+<span class="kc">True</span> <span class="ow">or</span> <span class="kc">False</span>
+<span class="kc">True</span>
+
+<span class="ow">not</span> <span class="kc">True</span>
+<span class="kc">False</span>
+</code></pre>
+<h4 id="doc-5-combining-comparisons">Combining comparisons</h4>
+<p>Use logical operators to combine comparisons into a single expression.</p>
+<pre><code class="language-python"><span class="n">slope</span> <span class="o">=</span> <span class="mi">15</span>
+
+<span class="n">cloud_cover</span> <span class="o">=</span> <span class="mi">20</span>
+
+<span class="n">slope</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">slope</span> <span class="o">&lt;=</span> <span class="mi">30</span>
+<span class="kc">True</span>
+
+<span class="n">cloud_cover</span> <span class="o">&lt;</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">slope</span> <span class="o">&gt;</span> <span class="mi">10</span>
+<span class="kc">True</span>
+
+<span class="ow">not</span> <span class="p">(</span><span class="n">cloud_cover</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre>
+<h4 id="doc-5-operator-precedence">Operator precedence</h4>
+<p>Comparisons are evaluated before <code>not</code>, then <code>and</code>, then <code>or</code>.</p>
+<ul>
+<li>Use parentheses to group conditions when needed.</li>
+</ul>
+<pre><code class="language-python"><span class="kc">True</span> <span class="ow">or</span> <span class="kc">False</span> <span class="ow">and</span> <span class="kc">False</span>
+<span class="kc">True</span>
+
+<span class="p">(</span><span class="kc">True</span> <span class="ow">or</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">and</span> <span class="kc">False</span>
+<span class="kc">False</span>
+</code></pre>
+<h4 id="doc-5-chained-comparisons">Chained comparisons</h4>
+<p>Use chained comparisons to test whether a value is within a range.</p>
+<pre><code class="language-python"><span class="n">slope</span>
+<span class="mi">15</span>
+
+<span class="n">slope</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">slope</span> <span class="o">&lt;=</span> <span class="mi">30</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">slope</span> <span class="o">&lt;=</span> <span class="mi">30</span>
+<span class="kc">True</span>
+
+<span class="mi">10</span> <span class="o">&lt;</span> <span class="n">slope</span> <span class="o">&lt;</span> <span class="mi">15</span>
+<span class="kc">False</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-assigning-boolean-values">Assigning Boolean values</h3>
+<p>Assign the result of a comparison or a logical expression directly to a variable.</p>
+<pre><code class="language-python"><span class="n">slope</span>
+<span class="mi">15</span>
+
+<span class="n">valid_slope</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">slope</span> <span class="o">&lt;=</span> <span class="mi">90</span>
+
+<span class="n">valid_slope</span>
+<span class="kc">True</span>
+
+<span class="n">cloud_cover</span>
+<span class="mi">20</span>
+
+<span class="n">suitable</span> <span class="o">=</span> <span class="n">valid_slope</span> <span class="ow">and</span> <span class="n">cloud_cover</span> <span class="o">&lt;</span> <span class="mi">30</span>
+
+<span class="n">suitable</span>
+<span class="kc">True</span>
+
+<span class="n">cloudy</span> <span class="o">=</span> <span class="n">cloud_cover</span> <span class="o">&gt;</span> <span class="mi">50</span>
+
+<span class="n">cloudy</span>
+<span class="kc">False</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-truth-values">Truth values</h3>
+<ul>
+<li>Zero, an empty string and <code>None</code> are false in a Boolean context.</li>
+<li>Non-zero numbers and non-empty strings are true.</li>
+<li><code>and</code> and <code>or</code> return one of their operands, not necessarily a Boolean value.</li>
+<li><code>not</code> always returns a Boolean value.</li>
+</ul>
+<pre><code class="language-python"><span class="mi">0</span> <span class="ow">or</span> <span class="mi">10</span>
+<span class="mi">10</span>
+
+<span class="mi">5</span> <span class="ow">and</span> <span class="mi">20</span>
+<span class="mi">20</span>
+
+<span class="ow">not</span> <span class="mi">0</span>
+<span class="kc">True</span>
+
+<span class="nb">bool</span><span class="p">(</span><span class="mi">5</span> <span class="ow">and</span> <span class="mi">20</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-short-circuit-evaluation">Short-circuit evaluation</h3>
+<ul>
+<li><code>and</code> stops when the first operand is false.</li>
+<li><code>or</code> stops when the first operand is true.</li>
+<li>The second operand is evaluated only if necessary.</li>
+</ul>
+<pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">x</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="mi">10</span> <span class="o">/</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">2</span>
+<span class="kc">False</span>
+
+<span class="n">x</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="mi">10</span> <span class="o">/</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">2</span>
+<span class="kc">True</span>
+</code></pre>
+<p>Neither expression divides by zero. The second operand is skipped.</p>
+<p>If the first operand does not determine the result, Python evaluates the second operand. These examples deliberately cause an error:</p>
+<pre><code class="language-python"><span class="kc">True</span> <span class="ow">and</span> <span class="p">(</span><span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+    <span class="o">...</span>
+<span class="ne">ZeroDivisionError</span><span class="p">:</span> <span class="n">division</span> <span class="n">by</span> <span class="n">zero</span>
+
+<span class="kc">False</span> <span class="ow">or</span> <span class="p">(</span><span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+    <span class="o">...</span>
+<span class="ne">ZeroDivisionError</span><span class="p">:</span> <span class="n">division</span> <span class="n">by</span> <span class="n">zero</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-identity-and-none">Identity and None</h3>
+<ul>
+<li>Use <code>is</code> and <code>is not</code> to test object identity.</li>
+<li>Use <code>is None</code> and <code>is not None</code> to test for <code>None</code>.</li>
+<li>Use <code>==</code> for equality of values, not <code>is</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="kc">True</span>
+
+<span class="n">result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="kc">False</span>
+</code></pre>
+<hr />
+<h3 id="doc-5-floating-point-comparisons">Floating-point comparisons</h3>
+<p>Floating-point calculations can introduce small rounding differences. Compare approximate numeric results using an appropriate tolerance rather than assuming exact equality.</p>
+<h4 id="doc-5-the-problem">The problem</h4>
+<ul>
+<li>Some decimal numbers, such as <code>0.1</code> and <code>0.2</code>, cannot be represented exactly as binary floating-point numbers.</li>
+<li>Calculations with these numbers can produce small rounding errors.</li>
+<li>Two mathematically equal values may therefore compare as unequal.</li>
+</ul>
+<pre><code class="language-python"><span class="n">calculated</span> <span class="o">=</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span>
+
+<span class="n">expected</span> <span class="o">=</span> <span class="mf">0.3</span>
+
+<span class="n">calculated</span>
+<span class="mf">0.30000000000000004</span>
+
+<span class="n">expected</span>
+<span class="mf">0.3</span>
+
+<span class="n">calculated</span> <span class="o">==</span> <span class="n">expected</span>
+<span class="kc">False</span>
+</code></pre>
+<h4 id="doc-5-comparing-with-a-tolerance">Comparing with a tolerance</h4>
+<ul>
+<li>Calculate the absolute difference between the same two values.</li>
+<li>Define a tolerance: the maximum acceptable absolute difference.</li>
+<li>Treat the values as equal for the purpose of the calculation if the difference is less than or equal to the tolerance.</li>
+</ul>
+<pre><code class="language-python"><span class="n">calculated</span>
+<span class="mf">0.30000000000000004</span>
+
+<span class="n">expected</span>
+<span class="mf">0.3</span>
+
+<span class="n">difference</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">calculated</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span>
+
+<span class="n">difference</span>
+<span class="mf">5.551115123125783e-17</span>
+
+<span class="n">tolerance</span> <span class="o">=</span> <span class="mf">1e-12</span>
+
+<span class="n">difference</span> <span class="o">&lt;=</span> <span class="n">tolerance</span>
+<span class="kc">True</span>
+</code></pre>
+<p>The difference is smaller than the tolerance (<code>0.000000000001</code>). The values are sufficiently close, although they are not exactly equal.</p>
+<p>The same comparison in a single expression:</p>
+<pre><code class="language-python"><span class="n">tolerance</span>
+<span class="mf">1e-12</span>
+
+<span class="n">calculated</span>
+<span class="mf">0.30000000000000004</span>
+
+<span class="n">expected</span>
+<span class="mf">0.3</span>
+
+<span class="nb">abs</span><span class="p">(</span><span class="n">calculated</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tolerance</span>
+<span class="kc">True</span>
+</code></pre>
+<ul>
+<li>Choose the tolerance according to the required accuracy of the calculation.</li>
+<li><code>1e-12</code> is an example of an absolute tolerance, not a universal value.</li>
+</ul>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python lab04</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Modules</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-what-is-a-module">What is a module?</a></li>
+<li class="level-3"><a href="#doc-1-types-of-modules">Types of modules</a></li>
+<li class="level-4"><a href="#doc-1-how-modules-are-implemented">How modules are implemented</a></li>
+<li class="level-4"><a href="#doc-1-where-modules-come-from">Where modules come from</a></li>
+<li class="level-3"><a href="#doc-1-python-file-types-and-their-purpose">Python file types and their purpose</a></li>
+<li class="level-3"><a href="#doc-1-using-an-existing-module">Using an existing module</a></li>
+<li class="level-3"><a href="#doc-1-module-naming-requirements-and-conventions">Module naming requirements and conventions</a></li>
+<li class="level-3"><a href="#doc-1-source-file-encoding-and-line-endings">Source file encoding and line endings</a></li>
+<li class="level-4"><a href="#doc-1-saving-python-source-files">Saving Python source files</a></li>
+<li class="level-4"><a href="#doc-1-encoding-declarations-and-legacy-windows-files">Encoding declarations and legacy Windows files</a></li>
+<li class="level-4"><a href="#doc-1-line-endings">Line endings</a></li>
+<li class="level-4"><a href="#doc-1-source-files-data-files-and-terminal-output">Source files, data files and terminal output</a></li>
+<li class="level-3"><a href="#doc-1-creating-your-own-module">Creating your own module</a></li>
+<li class="level-3"><a href="#doc-1-documenting-a-module">Documenting a module</a></li>
+<li class="level-4"><a href="#doc-1-module-and-function-docstrings">Module and function docstrings</a></li>
+<li class="level-4"><a href="#doc-1-accessing-documentation">Accessing documentation</a></li>
+<li class="level-3"><a href="#doc-1-organisation-of-a-module">Organisation of a module</a></li>
+<li class="level-4"><a href="#doc-1-imports">Imports</a></li>
+<li class="level-4"><a href="#doc-1-constants-and-definitions">Constants and definitions</a></li>
+<li class="level-4"><a href="#doc-1-complete-example">Complete example</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Importing modules</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-import-forms">Import forms</a></li>
+<li class="level-4"><a href="#doc-2-importing-a-module-under-its-own-name">Importing a module under its own name</a></li>
+<li class="level-4"><a href="#doc-2-importing-selected-names">Importing selected names</a></li>
+<li class="level-4"><a href="#doc-2-importing-with-an-alias">Importing with an alias</a></li>
+<li class="level-4"><a href="#doc-2-importing-all-public-names">Importing all public names</a></li>
+<li class="level-3"><a href="#doc-2-name-conflicts">Name conflicts</a></li>
+<li class="level-4"><a href="#doc-2-importing-directly-into-the-current-namespace">Importing directly into the current namespace</a></li>
+<li class="level-4"><a href="#doc-2-keeping-module-names-and-using-aliases">Keeping module names and using aliases</a></li>
+<li class="level-3"><a href="#doc-2-how-python-finds-a-module">How Python finds a module</a></li>
+<li class="level-4"><a href="#doc-2-import-search-locations">Import search locations</a></li>
+<li class="level-4"><a href="#doc-2-identifying-the-file-that-was-imported">Identifying the file that was imported</a></li>
+<li class="level-3"><a href="#doc-2-what-happens-when-a-module-is-imported-again">What happens when a module is imported again?</a></li>
+<li class="level-4"><a href="#doc-2-importing-the-same-module-more-than-once">Importing the same module more than once</a></li>
+<li class="level-4"><a href="#doc-2-editing-a-module-during-an-interactive-session">Editing a module during an interactive session</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Python scripts</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-scripts-and-modules">Scripts and modules</a></li>
+<li class="level-3"><a href="#doc-3-creating-and-running-a-script">Creating and running a script</a></li>
+<li class="level-3"><a href="#doc-3-using-functions-in-a-script">Using functions in a script</a></li>
+<li class="level-3"><a href="#doc-3-executing-and-importing-the-same-file">Executing and importing the same file</a></li>
+<li class="level-4"><a href="#doc-3-inspecting-name">Inspecting name</a></li>
+<li class="level-4"><a href="#doc-3-executing-code-only-in-script-mode">Executing code only in script mode</a></li>
+<li class="level-4"><a href="#doc-3-organising-the-script">Organising the script</a></li>
+<li class="level-3"><a href="#doc-3-reading-and-writing-a-text-file">Reading and writing a text file</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Script arguments</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-reading-arguments-using-sysargv">Reading arguments using sys.argv</a></li>
+<li class="level-3"><a href="#doc-4-parsing-arguments-using-argparse">Parsing arguments using argparse</a></li>
+<li class="level-4"><a href="#doc-4-creating-a-parser">Creating a parser</a></li>
+<li class="level-4"><a href="#doc-4-positional-arguments">Positional arguments</a></li>
+<li class="level-4"><a href="#doc-4-parsing-and-accessing-values">Parsing and accessing values</a></li>
+<li class="level-4"><a href="#doc-4-options">Options</a></li>
+<li class="level-4"><a href="#doc-4-help-and-invalid-arguments">Help and invalid arguments</a></li>
+<li class="level-3"><a href="#doc-4-using-argparse-in-a-script">Using argparse in a script</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Python lab04</h1>
+        <section id="doc-1">
+<h2 id="doc-1-modules">Modules</h2>
+<p>Modules allow related Python code to be stored and reused without copying function definitions between programs. This guide explains what modules are, where they come from, and how to use and create them. It also explains the naming, documentation, organisation and encoding of Python source modules. Only the basic <code>import</code> statement is needed here.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/tutorial/modules.html">Python documentation – Modules</a></li>
+<li><a href="https://docs.python.org/3.10/glossary.html#term-module">Python documentation – Module</a></li>
+<li><a href="https://docs.python.org/3.10/reference/import.html">Python documentation – The import system</a></li>
+<li><a href="https://peps.python.org/pep-0008/">PEP 8 – Style guide for Python code</a></li>
+<li><a href="https://peps.python.org/pep-0257/">PEP 257 – Docstring conventions</a></li>
+<li><a href="https://docs.python.org/3.10/reference/lexical_analysis.html">Python documentation – Source encoding and line endings</a></li>
+<li><a href="https://docs.python.org/3.10/library/io.html#text-encoding">Python documentation – Text encoding</a></li>
+</ul>
+<hr />
+<h3 id="doc-1-what-is-a-module">What is a module?</h3>
+<blockquote>
+<ul>
+<li>A module is a Python object that groups related definitions and other code under a module name. A module can provide functions, constants, classes and other objects.</li>
+<li>A namespace is a mapping between names and the objects they refer to. Each module has its own global namespace, so different modules can define the same name independently.</li>
+<li>Importing a module makes it or selected objects from it available in another module or in an interactive Python session.</li>
+</ul>
+</blockquote>
+<p>A module written in Python is commonly stored in a <code>.py</code> file. For example, a file named <code>geometry.py</code> can contain functions for area calculations. The module name is <code>geometry</code>, without the filename extension.</p>
+<p>Keeping related functions in one module makes it possible to reuse them in multiple programs without copying their definitions.</p>
+<hr />
+<h3 id="doc-1-types-of-modules">Types of modules</h3>
+<p>A module can be classified in two independent ways: by how its code is implemented and by where it comes from. For example, a module supplied with Python may be written in Python or implemented in compiled native code.</p>
+<h4 id="doc-1-how-modules-are-implemented">How modules are implemented</h4>
+<p>The implementation describes how the code of a module is provided to the interpreter.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example (CPython)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python source module</td>
+<td>Implemented using Python source code, usually in a <code>.py</code> file</td>
+<td><code>pathlib</code> (Python 3.10)</td>
+</tr>
+<tr>
+<td>Built-in module</td>
+<td>Compiled into the interpreter and provided without a separate module file</td>
+<td><code>sys</code></td>
+</tr>
+<tr>
+<td>Extension module</td>
+<td>Compiled native code, usually written in a language such as C, loaded by Python</td>
+<td><code>math</code> on typical CPython installations</td>
+</tr>
+</tbody>
+</table>
+<p>CPython is the standard and most widely used implementation of Python. The implementation of a particular module may differ between Python distributions or platforms.</p>
+<h4 id="doc-1-where-modules-come-from">Where modules come from</h4>
+<p>This classification describes how a module becomes available in your Python environment, regardless of how its code is implemented.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard library</td>
+<td>Distributed with Python; normally available without installing another library</td>
+<td><code>math</code>, <code>random</code>, <code>csv</code>, <code>pathlib</code>, <code>sys</code></td>
+</tr>
+<tr>
+<td>Third-party</td>
+<td>Distributed separately, usually installed into the Python environment</td>
+<td><code>numpy</code>, <code>rasterio</code></td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Created as part of your own program or project</td>
+<td><code>geometry</code> (file <code>geometry.py</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>sys</code> belongs to the standard library and is a built-in module in CPython. <code>math</code> also belongs to the standard library but is typically an extension module. A local <code>geometry.py</code> file is a Python source module.</p>
+<blockquote>
+<ul>
+<li>A standard-library module is not necessarily a built-in module. The standard library contains modules with different implementations.</li>
+<li>A built-in function such as <code>print()</code> is available without an import; a built-in module such as <code>sys</code> normally still needs to be imported.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-1-python-file-types-and-their-purpose">Python file types and their purpose</h3>
+<p>Python uses several kinds of files. A source file contains the code you write; a bytecode file contains an intermediate representation generated by the interpreter; an extension module contains compiled native code.</p>
+<table>
+<thead>
+<tr>
+<th>File type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.py</code></td>
+<td>Python source code. The same file can usually be imported as a module or executed as a script.</td>
+</tr>
+<tr>
+<td><code>.pyw</code></td>
+<td>Python source code associated with execution without a console window on Windows.</td>
+</tr>
+<tr>
+<td><code>.pyc</code></td>
+<td>Compiled Python bytecode. Python may create these files automatically in <code>__pycache__</code> when importing source modules.</td>
+</tr>
+<tr>
+<td><code>.pyi</code></td>
+<td>Type stub: describes the interface and types of Python code for tools such as type checkers. It is not the normal executable implementation.</td>
+</tr>
+<tr>
+<td><code>.so</code>, <code>.pyd</code></td>
+<td>Common extensions for native extension modules on Unix-like systems and Windows, respectively.</td>
+</tr>
+</tbody>
+</table>
+<p>A Jupyter <code>.ipynb</code> file is a notebook document containing cells and metadata, not an ordinary Python source module. Python scripts and pure-Python modules normally use <code>.py</code>.</p>
+<blockquote>
+<ul>
+<li>Write and edit <code>.py</code> files when creating ordinary Python modules.</li>
+<li>Do not edit the generated <code>.pyc</code> files. Python manages its bytecode cache automatically.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-1-using-an-existing-module">Using an existing module</h3>
+<p>Use the <code>import</code> statement followed by a module name. This is the simplest way to make a module available in the current Python session.</p>
+<pre><code class="language-text">import module_name
+</code></pre>
+<p>Access a function or another object from the module by writing the module name, a dot and the object's name.</p>
+<pre><code class="language-text">module_name.function_name(arguments)
+module_name.attribute_name
+</code></pre>
+<p>The <code>math</code> module is included in the standard library. Its <code>sqrt()</code> function calculates a square root and its <code>pi</code> attribute provides the value of pi.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">81</span><span class="p">)</span>
+<span class="mf">9.0</span>
+
+<span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="mf">1.4142135623730951</span>
+
+<span class="n">math</span><span class="o">.</span><span class="n">pi</span>
+<span class="mf">3.141592653589793</span>
+</code></pre>
+<p>In a fresh session, <code>import math</code> makes the name <code>math</code> available, but does not create a separate name <code>sqrt</code>. The prefix identifies the module that provides the function. In this example, <code>math.sqrt</code> refers to a function and <code>math.sqrt(81)</code> calls that function. Other import forms are covered in the importing tutorial.</p>
+<hr />
+<h3 id="doc-1-module-naming-requirements-and-conventions">Module naming requirements and conventions</h3>
+<p>A Python source module normally has a <code>.py</code> filename. For example, the file <code>raster_tools.py</code> provides a module named <code>raster_tools</code>.</p>
+<blockquote>
+<ul>
+<li>Requirements describe what is allowed in an ordinary Python import statement.</li>
+<li>Conventions describe recommended names for readable and portable code. A name can be syntactically valid without following the conventions.</li>
+</ul>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Good example</th>
+<th>Bad example</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start the module name with a letter or underscore</td>
+<td><code>geometry2.py</code></td>
+<td><code>2geometry.py</code></td>
+<td>Requirement</td>
+</tr>
+<tr>
+<td>Use identifier characters; no spaces, hyphens or extra dots in a single module name</td>
+<td><code>raster_tools.py</code></td>
+<td><code>raster-tools.py</code>, <code>raster tools.py</code></td>
+<td>Requirement</td>
+</tr>
+<tr>
+<td>Do not use Python keywords as module names</td>
+<td><code>class_tools.py</code></td>
+<td><code>class.py</code></td>
+<td>Requirement</td>
+</tr>
+<tr>
+<td>Use lowercase names</td>
+<td><code>geometry.py</code></td>
+<td><code>Geometry.py</code></td>
+<td>Convention</td>
+</tr>
+<tr>
+<td>Keep names short and descriptive; use underscores when helpful</td>
+<td><code>raster_tools.py</code></td>
+<td><code>my_file.py</code></td>
+<td>Convention</td>
+</tr>
+<tr>
+<td>Use ASCII letters, digits and underscores</td>
+<td><code>height.py</code></td>
+<td><code>wysokość.py</code></td>
+<td>Course convention</td>
+</tr>
+<tr>
+<td>Avoid names of standard-library and third-party modules that you use</td>
+<td><code>math_tools.py</code></td>
+<td><code>math.py</code></td>
+<td>Good practice</td>
+</tr>
+</tbody>
+</table>
+<p>Python allows many Unicode letters in identifiers, but use ASCII-only module names in this course. Names are case-sensitive in Python code. Use the same spelling and case for the filename and import statement, even on a case-insensitive filesystem.</p>
+<p>For example, save a module as <code>raster_tools.py</code> and import it as follows:</p>
+<pre><code class="language-text">import raster_tools
+</code></pre>
+<p>This statement requires the file to exist and be discoverable by Python. The example illustrates naming; create the actual <code>geometry.py</code> module in the section below.</p>
+<p>Do not include the <code>.py</code> extension in an import statement. A dot in an import name separates components of a package or module path; it does not introduce a filename extension.</p>
+<blockquote>
+<ul>
+<li>A local <code>math.py</code> can hide the standard-library <code>math</code> module. This may lead to errors in your own code or in libraries that import <code>math</code>.</li>
+<li>Use descriptive English names for modules, functions and variables.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-1-source-file-encoding-and-line-endings">Source file encoding and line endings</h3>
+<p>An encoding specifies how characters are represented by bytes in a file. UTF-8 represents Unicode characters, including Polish letters, and is the default source encoding in Python 3.</p>
+<h4 id="doc-1-saving-python-source-files">Saving Python source files</h4>
+<p>Save <code>.py</code> files as UTF-8 in the text editor. Use the same encoding on Linux, macOS and Windows. No encoding declaration is needed for normal UTF-8 Python source files.</p>
+<p>For example, create a file named <code>text_demo.py</code>, save it as UTF-8 and write the following code:</p>
+<pre><code class="language-python"><span class="n">PLACE_NAME</span> <span class="o">=</span> <span class="s1">'Kraków'</span>
+<span class="n">MESSAGE</span> <span class="o">=</span> <span class="s1">'Zażółć gęślą jaźń'</span>
+</code></pre>
+<p>Start Python or IPython from the directory containing the file:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">text_demo</span>
+
+<span class="n">text_demo</span><span class="o">.</span><span class="n">PLACE_NAME</span>
+<span class="s1">'Kraków'</span>
+
+<span class="n">text_demo</span><span class="o">.</span><span class="n">MESSAGE</span>
+<span class="s1">'Zażółć gęślą jaźń'</span>
+</code></pre>
+<p>Python identifiers in this course use ASCII, but string values and comments can contain Unicode characters.</p>
+<h4 id="doc-1-encoding-declarations-and-legacy-windows-files">Encoding declarations and legacy Windows files</h4>
+<p>Some older Windows editors or files use a locale-specific encoding, for example Windows-1250 (<code>cp1250</code>) for Central European text. Python 3 does not automatically interpret a source file using the Windows locale encoding: it assumes UTF-8 unless the source contains an encoding declaration.</p>
+<p>An optional encoding declaration is a special comment on the first line of the source file (or on the second line if the first line is comment-only, for example an interpreter directive).</p>
+<p>For an actual Windows-1250 source file, the declaration would be:</p>
+<pre><code class="language-python"><span class="c1"># -*- coding: cp1250 -*-</span>
+</code></pre>
+<p>For a UTF-8 source file, an equivalent explicit declaration is:</p>
+<pre><code class="language-python"><span class="c1"># -*- coding: utf-8 -*-</span>
+</code></pre>
+<p>The declaration must match the actual encoding of the saved file. It does not convert the file to a different encoding. If a legacy source file contains non-ASCII bytes that are not valid UTF-8, Python may report a syntax error when loading it without the appropriate declaration.</p>
+<blockquote>
+<ul>
+<li>For new modules, save as UTF-8 and omit the encoding declaration.</li>
+<li>For an existing legacy file, open it using its actual encoding and save it again as UTF-8. Remove or update any old encoding declaration.</li>
+<li>Do not add a <code>cp1250</code> declaration simply because the operating system is Windows.</li>
+</ul>
+</blockquote>
+<h4 id="doc-1-line-endings">Line endings</h4>
+<p>Line endings and character encoding are separate properties of text files.</p>
+<table>
+<thead>
+<tr>
+<th>Line ending</th>
+<th>Characters</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LF</td>
+<td><code>\n</code></td>
+<td>Linux and macOS</td>
+</tr>
+<tr>
+<td>CRLF</td>
+<td><code>\r\n</code></td>
+<td>Windows</td>
+</tr>
+</tbody>
+</table>
+<p>Python accepts both forms in source files. For course files, prefer UTF-8 and LF on all operating systems. There is no need to change Python code because a Windows editor uses CRLF.</p>
+<h4 id="doc-1-source-files-data-files-and-terminal-output">Source files, data files and terminal output</h4>
+<p>The encoding of a Python source file does not determine the encoding of a text data file that the program opens, or the way characters are displayed in a terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>What determines the encoding?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python source (<code>.py</code>)</td>
+<td>UTF-8 by default, or an explicit source encoding declaration</td>
+</tr>
+<tr>
+<td>Text data files (<code>.txt</code>, <code>.csv</code>, etc.)</td>
+<td>The file's actual encoding and the encoding selected by the reading or writing operation</td>
+</tr>
+<tr>
+<td>Terminal output</td>
+<td>The terminal and Python's standard output configuration</td>
+</tr>
+</tbody>
+</table>
+<p>When reading or writing a text file known to use UTF-8, specify <code>encoding='utf-8'</code> explicitly. For example, the following code creates or overwrites <code>encoding_demo.txt</code> in the working directory and reads it back:</p>
+<pre><code class="language-python"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'encoding_demo.txt'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">characters_written</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'Kraków'</span><span class="p">)</span>
+
+<span class="n">characters_written</span>
+<span class="mi">6</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'encoding_demo.txt'</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">place_name</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+<span class="n">place_name</span>
+<span class="s1">'Kraków'</span>
+</code></pre>
+<p>The <code>with</code> statement closes the file automatically when the block finishes. File operations are not required for creating a module; the example only illustrates an explicit encoding.</p>
+<p>The default text-file encoding can depend on the Python version, locale and UTF-8 mode. If an existing data file actually uses Windows-1250, read it using <code>encoding='cp1250'</code> instead. Do not select an encoding based solely on the operating system.</p>
+<p>If a correctly decoded string is not displayed correctly in a terminal, check the terminal and output configuration. Changing the source encoding declaration is not a general solution to display problems.</p>
+<hr />
+<h3 id="doc-1-creating-your-own-module">Creating your own module</h3>
+<p>Use a text editor to create <code>geometry.py</code> in a working directory of your choice. Write the following source code into the file and save it.</p>
+<pre><code class="language-python"><span class="n">UNIT</span> <span class="o">=</span> <span class="s1">'m2'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rectangle_area</span><span class="p">(</span><span class="n">width_m</span><span class="p">,</span> <span class="n">length_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the area of a rectangle in square metres."""</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">width_m</span> <span class="o">*</span> <span class="n">length_m</span>
+    <span class="k">return</span> <span class="n">area</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">square_area</span><span class="p">(</span><span class="n">side_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the area of a square in square metres."""</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">side_m</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">area</span>
+</code></pre>
+<p>The file contains a constant and two function definitions. Each function begins with a short docstring describing its purpose; docstrings are explained in the next section. Saving it does not make these names available in an already running Python session.</p>
+<p>Start Python or IPython from the directory containing <code>geometry.py</code>.</p>
+<p>Use the same import syntax as before, but omit the <code>.py</code> extension.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">geometry</span>
+
+<span class="n">geometry</span><span class="o">.</span><span class="n">UNIT</span>
+<span class="s1">'m2'</span>
+
+<span class="n">geometry</span><span class="o">.</span><span class="n">rectangle_area</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="mi">40</span>
+
+<span class="n">geometry</span><span class="o">.</span><span class="n">square_area</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="mi">9</span>
+
+<span class="n">geometry</span><span class="o">.</span><span class="n">rectangle_area</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="mi">9600</span>
+</code></pre>
+<blockquote>
+<ul>
+<li>Save the source file before importing it. If you edit an already imported module, restart the interactive session to test the changed version. The importing tutorial explains why.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-1-documenting-a-module">Documenting a module</h3>
+<blockquote>
+<ul>
+<li>A docstring is a string literal placed as the first statement of a module, function or class. It describes the purpose of that object and is available through its <code>__doc__</code> attribute.</li>
+<li>A comment beginning with <code>#</code> explains source code to its reader. It is not a docstring and is not exposed as runtime documentation through <code>__doc__</code>.</li>
+</ul>
+</blockquote>
+<h4 id="doc-1-module-and-function-docstrings">Module and function docstrings</h4>
+<p>Use triple double quotes (<code>&quot;&quot;&quot;</code>) for docstrings. A short docstring can fit on one line. For longer documentation, start with a short summary, leave a blank line and add details.</p>
+<p>Create <code>distance_tools.py</code> with the following content:</p>
+<pre><code class="language-python"><span class="sd">"""Functions for calculating distances.</span>
+
+<span class="sd">All coordinates and distances are expressed in metres.</span>
+<span class="sd">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">horizontal_distance</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the absolute distance between two x coordinates."""</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">distance</span>
+</code></pre>
+<p>The module docstring describes the purpose of the entire file. The function docstring describes what the function returns. Document units, parameters, results and restrictions where they are not obvious.</p>
+<h4 id="doc-1-accessing-documentation">Accessing documentation</h4>
+<p>Start Python or IPython from the directory containing <code>distance_tools.py</code>. Import the module and inspect its docstrings.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">distance_tools</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">distance_tools</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+<span class="n">Functions</span> <span class="k">for</span> <span class="n">calculating</span> <span class="n">distances</span><span class="o">.</span>
+
+<span class="n">All</span> <span class="n">coordinates</span> <span class="ow">and</span> <span class="n">distances</span> <span class="n">are</span> <span class="n">expressed</span> <span class="ow">in</span> <span class="n">metres</span><span class="o">.</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">distance_tools</span><span class="o">.</span><span class="n">horizontal_distance</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+<span class="n">Return</span> <span class="n">the</span> <span class="n">absolute</span> <span class="n">distance</span> <span class="n">between</span> <span class="n">two</span> <span class="n">x</span> <span class="n">coordinates</span><span class="o">.</span>
+
+<span class="n">distance_tools</span><span class="o">.</span><span class="n">horizontal_distance</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="mi">15</span>
+</code></pre>
+<p>Use <code>help()</code> to display documentation for a module or function:</p>
+<pre><code class="language-python"><span class="n">help</span><span class="p">(</span><span class="n">distance_tools</span><span class="p">)</span>
+
+<span class="n">help</span><span class="p">(</span><span class="n">distance_tools</span><span class="o">.</span><span class="n">horizontal_distance</span><span class="p">)</span>
+</code></pre>
+<p>The help output contains additional information and its formatting depends on the environment.</p>
+<hr />
+<h3 id="doc-1-organisation-of-a-module">Organisation of a module</h3>
+<p>A consistent order of statements makes modules easier to read, maintain and reuse. A typical source module follows the structure below.</p>
+<pre><code class="language-text">optional source encoding declaration (comment)
+module docstring
+imports
+module-level constants
+function and class definitions
+</code></pre>
+<p>This is the recommended structure for ordinary modules in this course, not a mandatory order for every Python statement. For example, a module docstring must be the first statement to be recognised as such, but comments may precede it. Advanced modules can also contain special metadata and <code>from __future__</code> imports, which have additional placement rules.</p>
+<h4 id="doc-1-imports">Imports</h4>
+<p>Place normal imports near the beginning of the file, after the module docstring. Group them in this order, with a blank line between groups:</p>
+<ul>
+<li>Python standard library;</li>
+<li>third-party libraries;</li>
+<li>local modules belonging to the project.</li>
+</ul>
+<p>Use separate lines for imports of different modules. Include only imports that the module needs. The importing tutorial explains different import forms.</p>
+<h4 id="doc-1-constants-and-definitions">Constants and definitions</h4>
+<p>Place shared constants after the imports and before the functions that use them. Use uppercase names for constants and lowercase names with underscores for functions. Separate top-level function or class definitions with two blank lines (PEP 8).</p>
+<p>Keep related definitions in the same module. Use a docstring at the beginning of each public function to explain its purpose.</p>
+<h4 id="doc-1-complete-example">Complete example</h4>
+<p>Create a file named <code>circle_tools.py</code>:</p>
+<pre><code class="language-python"><span class="sd">"""Calculations for circles using metres as the unit of length."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">M2_PER_HECTARE</span> <span class="o">=</span> <span class="mi">10_000</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">circle_area</span><span class="p">(</span><span class="n">radius_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the area of a circle in square metres."""</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">radius_m</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">area</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">circle_area_ha</span><span class="p">(</span><span class="n">radius_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the area of a circle in hectares."""</span>
+    <span class="n">area_m2</span> <span class="o">=</span> <span class="n">circle_area</span><span class="p">(</span><span class="n">radius_m</span><span class="p">)</span>
+    <span class="n">area_ha</span> <span class="o">=</span> <span class="n">area_m2</span> <span class="o">/</span> <span class="n">M2_PER_HECTARE</span>
+    <span class="k">return</span> <span class="n">area_ha</span>
+</code></pre>
+<p>This module contains a module docstring, one standard-library import, a constant and two documented functions. Start Python or IPython from its directory and test it.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">circle_tools</span>
+
+<span class="n">circle_tools</span><span class="o">.</span><span class="n">M2_PER_HECTARE</span>
+<span class="mi">10000</span>
+
+<span class="n">circle_tools</span><span class="o">.</span><span class="n">circle_area</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mf">314.1592653589793</span>
+
+<span class="n">circle_tools</span><span class="o">.</span><span class="n">circle_area_ha</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="mf">0.031415926535897934</span>
+</code></pre>
+<p>The import makes the module available without printing a report or asking for input. The calculations are performed when the functions are called.</p>
+<blockquote>
+<ul>
+<li>Avoid putting interactive input, report printing, file writing or unnecessary computations directly at module level. Such statements can run when the module is imported.</li>
+<li>Define reusable operations in functions and let the calling program decide when to execute them.</li>
+<li>A module can also be designed to run as a script. The scripts tutorial explains how to keep script execution separate from importing reusable definitions.</li>
+</ul>
+</blockquote>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-importing-modules">Importing modules</h2>
+<p>An import statement makes a module or selected objects from a module available in the current Python session or source file. This guide compares import forms and explains how Python finds, loads and reuses modules.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/reference/simple_stmts.html#the-import-statement">Python documentation – Import statement</a></li>
+<li><a href="https://docs.python.org/3.10/tutorial/modules.html">Python documentation – Modules</a></li>
+<li><a href="https://docs.python.org/3.10/reference/import.html">Python documentation – The import system</a></li>
+</ul>
+<p>The examples assume that you know what a module is and how to create a simple <code>.py</code> file. No previously created local module is required.</p>
+<hr />
+<h3 id="doc-2-import-forms">Import forms</h3>
+<p>An import has two distinct effects: Python obtains the module object (loading it if necessary) and makes one or more names available in the current namespace. The import form determines which names are made available and how you can use them.</p>
+<table>
+<thead>
+<tr>
+<th>Import statement</th>
+<th>Name available after the import</th>
+<th>Example of use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import module_name</code></td>
+<td><code>module_name</code></td>
+<td><code>module_name.function_name()</code></td>
+</tr>
+<tr>
+<td><code>from module_name import function_name</code></td>
+<td><code>function_name</code></td>
+<td><code>function_name()</code></td>
+</tr>
+<tr>
+<td><code>import module_name as alias</code></td>
+<td><code>alias</code></td>
+<td><code>alias.function_name()</code></td>
+</tr>
+<tr>
+<td><code>from module_name import function_name as alias</code></td>
+<td><code>alias</code></td>
+<td><code>alias()</code></td>
+</tr>
+<tr>
+<td><code>from module_name import *</code></td>
+<td>Names exposed by the module for wildcard import</td>
+<td><code>function_name()</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<ul>
+<li>The table shows the names introduced by each statement for a simple module name. Names that already exist in the current namespace are not removed just because a different import form is used.</li>
+<li>Importing does not copy source code into the current file.</li>
+</ul>
+</blockquote>
+<h4 id="doc-2-importing-a-module-under-its-own-name">Importing a module under its own name</h4>
+<p>With <code>import</code>, use the module name as a prefix to access its functions or other attributes. The <code>statistics</code> module in the standard library provides <code>mean()</code> to calculate the arithmetic mean and <code>median()</code> to calculate the median.</p>
+<pre><code class="language-text">import module_name
+module_name.function_name(arguments)
+</code></pre>
+<p>Start a fresh Python or IPython session for the following examples.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
+
+<span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+
+<span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">20</span>
+
+<span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="ne">NameError</span><span class="p">:</span> <span class="n">name</span> <span class="s1">'mean'</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">defined</span>
+</code></pre>
+<p><code>statistics</code> is available, but <code>mean</code> is not a separate name in the current namespace.</p>
+<h4 id="doc-2-importing-selected-names">Importing selected names</h4>
+<p>Use <code>from ... import ...</code> to make selected names directly available without a module prefix.</p>
+<pre><code class="language-text">from module_name import name
+from module_name import name_1, name_2
+</code></pre>
+<p>Continue in the same session:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+
+<span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">median</span><span class="p">,</span> <span class="n">median_low</span>
+
+<span class="n">median</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mf">25.0</span>
+
+<span class="n">median_low</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">20</span>
+</code></pre>
+<p>Both ways of accessing <code>mean</code> refer to the same function object at this point:</p>
+<pre><code class="language-python"><span class="n">mean</span> <span class="ow">is</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span>
+<span class="kc">True</span>
+</code></pre>
+<blockquote>
+<ul>
+<li><code>from statistics import mean</code> loads the module if necessary, not just the source code of <code>mean()</code>.</li>
+<li>It makes the name <code>mean</code> available but does not introduce the name <code>statistics</code> into the current namespace.</li>
+<li>In this session, <code>statistics</code> is still available because it was imported earlier.</li>
+</ul>
+</blockquote>
+<h4 id="doc-2-importing-with-an-alias">Importing with an alias</h4>
+<p>Use <code>as</code> to choose the name under which a module or one of its objects is available in the current namespace. An alias does not rename the source file or the original object.</p>
+<pre><code class="language-text">import module_name as alias
+from module_name import name as alias
+</code></pre>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">stats</span>
+
+<span class="n">stats</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+
+<span class="n">stats</span> <span class="ow">is</span> <span class="n">statistics</span>
+<span class="kc">True</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">median</span> <span class="k">as</span> <span class="n">middle_value</span>
+
+<span class="n">middle_value</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">20</span>
+
+<span class="n">middle_value</span> <span class="ow">is</span> <span class="n">statistics</span><span class="o">.</span><span class="n">median</span>
+<span class="kc">True</span>
+</code></pre>
+<p>Choose a conventional or descriptive alias when it makes the code clearer or avoids a name conflict.</p>
+<h4 id="doc-2-importing-all-public-names">Importing all public names</h4>
+<p>The wildcard form makes multiple names from a module directly available. The module may explicitly control which names are exported; otherwise, names beginning with an underscore are excluded.</p>
+<pre><code class="language-text">from module_name import *
+</code></pre>
+<p>For example, in the same interactive session:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">median_high</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+</code></pre>
+<p>Here <code>median_high()</code> returns the higher of the two middle values when the number of items is even. It was made available without importing it by name.</p>
+<blockquote>
+<ul>
+<li>Avoid wildcard imports in normal scripts and modules. It is difficult to see which names have been introduced and which module provides them.</li>
+<li>Wildcard imports can replace existing names. Prefer explicit imports.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-2-name-conflicts">Name conflicts</h3>
+<p>Importing a name can replace a name already defined in the current namespace, just as an ordinary assignment can. This may cause unexpected behaviour later in the program.</p>
+<h4 id="doc-2-importing-directly-into-the-current-namespace">Importing directly into the current namespace</h4>
+<pre><code class="language-python"><span class="n">mean</span> <span class="o">=</span> <span class="mi">25</span>
+
+<span class="n">mean</span>
+<span class="mi">25</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+
+<span class="c1"># The name now refers to a function, not the number 25.</span>
+<span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+</code></pre>
+<p>The import has replaced the binding of <code>mean</code>. The number itself has not changed.</p>
+<h4 id="doc-2-keeping-module-names-and-using-aliases">Keeping module names and using aliases</h4>
+<p>Using a module prefix keeps its function separate from a local variable with the same name.</p>
+<pre><code class="language-python"><span class="n">mean</span> <span class="o">=</span> <span class="mi">25</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
+
+<span class="n">mean</span>
+<span class="mi">25</span>
+
+<span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+</code></pre>
+<p>An alias is another way to keep both names available:</p>
+<pre><code class="language-python"><span class="n">mean</span>
+<span class="mi">25</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span> <span class="k">as</span> <span class="n">calculate_mean</span>
+
+<span class="n">calculate_mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="mi">30</span>
+
+<span class="n">mean</span>
+<span class="mi">25</span>
+</code></pre>
+<blockquote>
+<ul>
+<li>Use module prefixes when they help identify where a function comes from.</li>
+<li>Avoid introducing names that conflict with existing variables or functions.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-2-how-python-finds-a-module">How Python finds a module</h3>
+<p>A local module uses the same import syntax as a standard-library module. The difference is where Python must find its code. Python first checks whether the module is already loaded. If it is not, the import system looks for the module using its configured search mechanisms.</p>
+<h4 id="doc-2-import-search-locations">Import search locations</h4>
+<p>For ordinary file-based modules, <code>sys.path</code> contains the list of locations used by the import system. It commonly includes:</p>
+<ul>
+<li>the current working directory in an interactive session, or the directory containing the script when executing a file;</li>
+<li>locations containing the Python standard library;</li>
+<li>locations containing packages installed in the active Python environment.</li>
+</ul>
+<p>The <code>sys</code> module provides information about the interpreter. Inspect the search path in your own session:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span>
+</code></pre>
+<p>The output is a list of strings and depends on the system, environment and how Python was started. An empty string represents the current working directory. Built-in modules and some other modules are found using mechanisms that do not require a search of these directories.</p>
+<p>Use <code>Path.cwd()</code> from the standard-library module <code>pathlib</code> to inspect the current working directory:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+</code></pre>
+<p>The result depends on the directory from which you started Python or IPython.</p>
+<h4 id="doc-2-identifying-the-file-that-was-imported">Identifying the file that was imported</h4>
+<p>Create a file named <code>import_demo.py</code> in your working directory. It contains a print statement and a variable assignment so that you can observe when Python executes its code.</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s1">'Loading import_demo'</span><span class="p">)</span>
+<span class="n">VALUE</span> <span class="o">=</span> <span class="mi">10</span>
+</code></pre>
+<p>Start a fresh Python or IPython session from the directory containing this file. Import the module without the <code>.py</code> extension.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">import_demo</span>
+<span class="n">Loading</span> <span class="n">import_demo</span>
+
+<span class="n">import_demo</span><span class="o">.</span><span class="n">VALUE</span>
+<span class="mi">10</span>
+</code></pre>
+<p>For a file-based module, <code>__file__</code> normally identifies the file that Python loaded. This is especially useful when several files with the same name exist in different locations.</p>
+<pre><code class="language-python"><span class="n">import_demo</span><span class="o">.</span><span class="vm">__file__</span>
+</code></pre>
+<p>The result is a path to <code>import_demo.py</code> in your working directory. For example, on Linux it might be <code>/home/student/workspace/import_demo.py</code>.</p>
+<blockquote>
+<ul>
+<li><code>ModuleNotFoundError</code> means that Python could not find a requested module. Check the module name, the active Python environment and the search locations.</li>
+<li>Avoid local filenames that conflict with standard-library or third-party modules. Python may find the local file instead of the intended module.</li>
+<li>Built-in modules and some other modules do not have a <code>__file__</code> attribute.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-2-what-happens-when-a-module-is-imported-again">What happens when a module is imported again?</h3>
+<p>Python normally executes the top-level code of a module when it first loads the module in a process. It keeps a reference to the loaded module in <code>sys.modules</code>, a dictionary that associates module names with module objects. A later import normally reuses that object rather than executing the source code again.</p>
+<h4 id="doc-2-importing-the-same-module-more-than-once">Importing the same module more than once</h4>
+<p>Continue in the session in which <code>import_demo</code> was imported. Import it under another name as well as under its original name.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="s1">'import_demo'</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span>
+<span class="kc">True</span>
+
+<span class="n">import_demo</span> <span class="ow">is</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="s1">'import_demo'</span><span class="p">]</span>
+<span class="kc">True</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">import_demo</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">import_demo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">demo</span>
+
+<span class="n">import_demo</span> <span class="ow">is</span> <span class="n">demo</span>
+<span class="kc">True</span>
+
+<span class="n">import_demo</span><span class="o">.</span><span class="n">VALUE</span>
+<span class="mi">10</span>
+</code></pre>
+<p>Neither repeated import displays <code>Loading import_demo</code>. Both names refer to the same loaded module.</p>
+<h4 id="doc-2-editing-a-module-during-an-interactive-session">Editing a module during an interactive session</h4>
+<p>Edit and save <code>import_demo.py</code>, changing the value from <code>10</code> to <code>20</code>. The complete source file should now contain:</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s1">'Loading import_demo'</span><span class="p">)</span>
+<span class="n">VALUE</span> <span class="o">=</span> <span class="mi">20</span>
+</code></pre>
+<p>Do not restart the session yet. Import the module again:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">import_demo</span>
+
+<span class="c1"># The loaded module still contains the original value.</span>
+<span class="n">import_demo</span><span class="o">.</span><span class="n">VALUE</span>
+<span class="mi">10</span>
+</code></pre>
+<p>Saving a new source file does not automatically change the module object in memory.</p>
+<p>Restart Python or IPython and import the module again:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">import_demo</span>
+<span class="n">Loading</span> <span class="n">import_demo</span>
+
+<span class="n">import_demo</span><span class="o">.</span><span class="n">VALUE</span>
+<span class="mi">20</span>
+</code></pre>
+<p>The new session has its own module cache and loads the updated source file.</p>
+<blockquote>
+<ul>
+<li>Restarting the interpreter is the simplest reliable way to test an edited module while learning.</li>
+<li>Reloading a module without restarting is possible using <code>importlib.reload()</code>. However, references previously imported using <code>from ... import ...</code> may still refer to older objects. Reloading is not the same as starting a fresh session.</li>
+</ul>
+</blockquote>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-python-scripts">Python scripts</h2>
+<p>A Python script is source code saved in a file and executed as a program. Unlike an interactive session, a script can be run repeatedly without entering its instructions again.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/using/cmdline.html">Python documentation – Command line and environment</a></li>
+<li><a href="https://docs.python.org/3.10/tutorial/modules.html#executing-modules-as-scripts">Python documentation – Executing modules as scripts</a></li>
+<li><a href="https://docs.python.org/3.10/library/__main__.html">Python documentation – <code>__main__</code></a></li>
+<li><a href="https://docs.python.org/3.10/library/pathlib.html">Python documentation – pathlib</a></li>
+</ul>
+<hr />
+<h3 id="doc-3-scripts-and-modules">Scripts and modules</h3>
+<blockquote>
+<ul>
+<li>A script is Python code executed as the main program, usually from a <code>.py</code> file.</li>
+<li>A module is a unit of Python code that can be imported and has its own namespace.</li>
+<li>The same <code>.py</code> file can be executed directly as a script or imported as a module. The difference is how it is used, not its filename extension.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="doc-3-creating-and-running-a-script">Creating and running a script</h3>
+<p>Create a file named <code>script_demo.py</code> in a working directory using a text editor. Write Python statements in the file, without REPL output.</p>
+<pre><code class="language-python"><span class="n">width_m</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">length_m</span> <span class="o">=</span> <span class="mi">18</span>
+<span class="n">area_m2</span> <span class="o">=</span> <span class="n">width_m</span> <span class="o">*</span> <span class="n">length_m</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Field area: </span><span class="si">{</span><span class="n">area_m2</span><span class="si">}</span><span class="s2"> m²"</span><span class="p">)</span>
+</code></pre>
+<p>Save the file. In a terminal (not in the Python REPL), change to that directory. Use the Python interpreter in your course environment to execute the file.</p>
+<pre><code class="language-bash">python<span class="w"> </span>script_demo.py
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">Field area: 216 m²
+</code></pre>
+<p>The same command works in PowerShell when <code>python</code> refers to the intended interpreter. Change the dimensions, save the file and run the command again. Saving a file does not execute it.</p>
+<hr />
+<h3 id="doc-3-using-functions-in-a-script">Using functions in a script</h3>
+<p>Separate calculations from input and output using functions. This makes the calculation easier to reuse and test.</p>
+<p>Replace <code>script_demo.py</code> with the following code:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">calculate_area</span><span class="p">(</span><span class="n">width_m</span><span class="p">,</span> <span class="n">length_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return field area in square metres."""</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">width_m</span> <span class="o">*</span> <span class="n">length_m</span>
+    <span class="k">return</span> <span class="n">area</span>
+
+
+<span class="n">width_m</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">length_m</span> <span class="o">=</span> <span class="mi">18</span>
+<span class="n">area_m2</span> <span class="o">=</span> <span class="n">calculate_area</span><span class="p">(</span><span class="n">width_m</span><span class="p">,</span> <span class="n">length_m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Field area: </span><span class="si">{</span><span class="n">area_m2</span><span class="si">}</span><span class="s2"> m²"</span><span class="p">)</span>
+</code></pre>
+<p>Run the script again. It produces the same result. Python first defines the function, then executes the statements that call it.</p>
+<hr />
+<h3 id="doc-3-executing-and-importing-the-same-file">Executing and importing the same file</h3>
+<p>A <code>.py</code> file can be executed as a script or imported as a module. On import, Python executes its top-level statements. In the previous version, importing the module also prints the field area.</p>
+<p>Python provides a special variable <code>__name__</code> in each module. Its value identifies the context in which the code is executed.</p>
+<h4 id="doc-3-inspecting-name">Inspecting <strong>name</strong></h4>
+<p>Create a separate file named <code>name_demo.py</code> in the working directory:</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</code></pre>
+<p>Run the file from the terminal:</p>
+<pre><code class="language-bash">python<span class="w"> </span>name_demo.py
+</code></pre>
+<pre><code class="language-text">__main__
+</code></pre>
+<p>Start a fresh interactive session in the same directory and import the file as a module:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">name_demo</span>
+<span class="n">name_demo</span>
+
+<span class="n">name_demo</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="s1">'name_demo'</span>
+</code></pre>
+<p>The same <code>print()</code> statement displays different values because Python sets <code>__name__</code> differently in each context.</p>
+<blockquote>
+<ul>
+<li>When a file is executed as the main program, <code>__name__</code> is <code>'__main__'</code>.</li>
+<li>When a file is imported, <code>__name__</code> normally contains the module's import name.</li>
+</ul>
+</blockquote>
+<h4 id="doc-3-executing-code-only-in-script-mode">Executing code only in script mode</h4>
+<p>Use the following condition to distinguish direct execution from importing.</p>
+<pre><code class="language-text">if __name__ == &quot;__main__&quot;:
+    statements
+</code></pre>
+<p>The condition is true when the file is executed as the main program. Use it to prevent script-specific actions when the module is imported. It is commonly called the main guard.</p>
+<p>Replace <code>name_demo.py</code> with the following version:</p>
+<pre><code class="language-python"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Running as a script'</span><span class="p">)</span>
+</code></pre>
+<p>Run <code>python name_demo.py</code> from the terminal. It displays <code>Running as a script</code>. Restart Python and import <code>name_demo</code> again; the import now displays nothing.</p>
+<h4 id="doc-3-organising-the-script">Organising the script</h4>
+<p>A common convention is to put script-specific operations in a function named <code>main()</code> and call it under the condition. <code>main</code> is an ordinary function name, not a Python keyword.</p>
+<blockquote>
+<ul>
+<li>Define reusable calculations in separate functions.</li>
+<li>Place program-specific input, output and coordination in <code>main()</code>.</li>
+<li>Call <code>main()</code> inside the main guard. Importing the module then makes its functions available without starting the program.</li>
+</ul>
+</blockquote>
+<p>Replace <code>script_demo.py</code> with this version:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">calculate_area</span><span class="p">(</span><span class="n">width_m</span><span class="p">,</span> <span class="n">length_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return field area in square metres."""</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">width_m</span> <span class="o">*</span> <span class="n">length_m</span>
+    <span class="k">return</span> <span class="n">area</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">width_m</span> <span class="o">=</span> <span class="mi">12</span>
+    <span class="n">length_m</span> <span class="o">=</span> <span class="mi">18</span>
+    <span class="n">area_m2</span> <span class="o">=</span> <span class="n">calculate_area</span><span class="p">(</span><span class="n">width_m</span><span class="p">,</span> <span class="n">length_m</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Field area: </span><span class="si">{</span><span class="n">area_m2</span><span class="si">}</span><span class="s2"> m²"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre>
+<p>Run <code>python script_demo.py</code> from the terminal to execute <code>main()</code>. Then start a fresh Python REPL in the same directory to test the imported function:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">script_demo</span>
+
+<span class="n">script_demo</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="s1">'script_demo'</span>
+
+<span class="n">script_demo</span><span class="o">.</span><span class="n">calculate_area</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="mi">40</span>
+</code></pre>
+<p>The import does not print the field area because the condition is false. The calculation function is available for reuse.</p>
+<p>Python can also execute a module as the main program using <code>-m</code> followed by its import name. From the directory containing <code>script_demo.py</code>, run:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>script_demo
+</code></pre>
+<pre><code class="language-text">Field area: 216 m²
+</code></pre>
+<p>In this form Python locates the module using the import system and runs it with <code>__name__</code> set to <code>'__main__'</code>. Do not include <code>.py</code> after the module name.</p>
+<hr />
+<h3 id="doc-3-reading-and-writing-a-text-file">Reading and writing a text file</h3>
+<p>Use <code>Path</code> from the standard-library module <code>pathlib</code> to represent a file path. Its <code>.write_text()</code> method writes text (replacing existing contents); <code>.read_text()</code> reads the contents as a string. Specify UTF-8 encoding for consistent handling of text.</p>
+<p>Create <code>area_report.py</code> in the working directory. Running it creates or replaces <code>area_report.txt</code> in the current working directory.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+
+<span class="n">output</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"area_report.txt"</span><span class="p">)</span>
+<span class="n">output</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"Area: 216 m²</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-bash">python<span class="w"> </span>area_report.py
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">Area: 216 m²
+</code></pre>
+<p>Relative paths are resolved from the current working directory, which is not necessarily the script directory. Inspect it using <code>pwd</code> in the terminal or <code>Path.cwd()</code> in Python.</p>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-script-arguments">Script arguments</h2>
+<p>Command-line arguments allow a script to process different inputs without changing its source code. Arguments are supplied after the script name in a terminal. The standard library provides <code>sys.argv</code> and <code>argparse</code> for reading them.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/library/sys.html#sys.argv">Python documentation – sys.argv</a></li>
+<li><a href="https://docs.python.org/3.10/howto/argparse.html">Python documentation – argparse tutorial</a></li>
+<li><a href="https://docs.python.org/3.10/library/argparse.html">Python documentation – argparse</a></li>
+</ul>
+<hr />
+<h3 id="doc-4-reading-arguments-using-sysargv">Reading arguments using sys.argv</h3>
+<p><code>sys.argv</code> is a list of strings. When executing a script from a terminal, its first item is normally the script name; the remaining items are the arguments passed to it.</p>
+<p>Create <code>show_args.py</code> in a working directory:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span>
+</code></pre>
+<p>Run it from the terminal in that directory:</p>
+<pre><code class="language-bash">python<span class="w"> </span>show_args.py<span class="w"> </span>area<span class="w"> </span><span class="m">150</span>
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">[&#x27;show_args.py&#x27;, &#x27;area&#x27;, &#x27;150&#x27;]
+</code></pre>
+<p>All arguments are strings, including <code>'150'</code>. A numeric argument must be converted before it can be used in a calculation. The script must also handle missing or invalid arguments. <code>argparse</code> provides these operations.</p>
+<hr />
+<h3 id="doc-4-parsing-arguments-using-argparse">Parsing arguments using argparse</h3>
+<p>The <code>argparse</code> module defines the arguments accepted by a program, converts their types, checks the supplied values and generates help messages.</p>
+<p>Work in a fresh Python or IPython session for the following examples. Pass a list explicitly to <code>.parse_args()</code> to simulate command-line arguments without running a script.</p>
+<h4 id="doc-4-creating-a-parser">Creating a parser</h4>
+<p><code>argparse.ArgumentParser()</code> creates a parser object. Its <code>description</code> parameter provides a short description of the program for the help message.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+
+<span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">prog</span><span class="o">=</span><span class="s1">'field_area.py'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Calculate field area'</span><span class="p">)</span>
+</code></pre>
+<h4 id="doc-4-positional-arguments">Positional arguments</h4>
+<blockquote>
+<ul>
+<li>A command-line positional argument is supplied according to its position in the command line.</li>
+</ul>
+</blockquote>
+<p>Use <code>.add_argument()</code> to define it. The <code>type</code> parameter converts the input string; <code>help</code> describes the argument.</p>
+<pre><code class="language-text">parser.add_argument(name, type=conversion_function, help=description)
+</code></pre>
+<pre><code class="language-python"><span class="n">_</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'width_m'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'field width (m)'</span><span class="p">)</span>
+
+<span class="n">_</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'length_m'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'field length (m)'</span><span class="p">)</span>
+</code></pre>
+<p>The calls return action objects. Assign them to <code>_</code> because the returned objects are not needed in this example.</p>
+<h4 id="doc-4-parsing-and-accessing-values">Parsing and accessing values</h4>
+<p><code>.parse_args()</code> returns a namespace object. Access the parsed values as attributes using dot notation.</p>
+<pre><code class="language-python"><span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">([</span><span class="s1">'120'</span><span class="p">,</span> <span class="s1">'80'</span><span class="p">])</span>
+
+<span class="n">args</span><span class="o">.</span><span class="n">width_m</span>
+<span class="mf">120.0</span>
+
+<span class="n">args</span><span class="o">.</span><span class="n">length_m</span>
+<span class="mf">80.0</span>
+
+<span class="n">args</span><span class="o">.</span><span class="n">width_m</span> <span class="o">*</span> <span class="n">args</span><span class="o">.</span><span class="n">length_m</span>
+<span class="mf">9600.0</span>
+</code></pre>
+<h4 id="doc-4-options">Options</h4>
+<blockquote>
+<ul>
+<li>A command-line option is an argument identified by a name starting with <code>-</code> or <code>--</code>.</li>
+</ul>
+</blockquote>
+<p>Options can have a default value and a restricted set of allowed values (<code>choices</code>). The following option selects the unit of the result.</p>
+<pre><code class="language-python"><span class="n">_</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--unit'</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">'m2'</span><span class="p">,</span> <span class="s1">'ha'</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="s1">'m2'</span><span class="p">)</span>
+
+<span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">([</span><span class="s1">'120'</span><span class="p">,</span> <span class="s1">'80'</span><span class="p">])</span>
+
+<span class="n">args</span><span class="o">.</span><span class="n">unit</span>
+<span class="s1">'m2'</span>
+
+<span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">([</span><span class="s1">'120'</span><span class="p">,</span> <span class="s1">'80'</span><span class="p">,</span> <span class="s1">'--unit'</span><span class="p">,</span> <span class="s1">'ha'</span><span class="p">])</span>
+
+<span class="n">args</span><span class="o">.</span><span class="n">unit</span>
+<span class="s1">'ha'</span>
+</code></pre>
+<h4 id="doc-4-help-and-invalid-arguments">Help and invalid arguments</h4>
+<p>Use <code>parser.print_help()</code> to display the generated help without parsing arguments. The <code>prog</code> argument above sets the program name for this interactive example. The exact help layout may differ between Python versions.</p>
+<pre><code class="language-python"><span class="n">parser</span><span class="o">.</span><span class="n">print_help</span><span class="p">()</span>
+</code></pre>
+<p>The displayed help lists <code>width_m</code>, <code>length_m</code>, <code>--unit</code> and <code>-h</code> / <code>--help</code>.</p>
+<p>The parser reports missing positional arguments, failed conversions and invalid choices. <code>parser.parse_args(['--help'])</code> prints help and exits argument parsing by raising <code>SystemExit</code>; this is why <code>print_help()</code> is convenient in an interactive session.</p>
+<hr />
+<h3 id="doc-4-using-argparse-in-a-script">Using argparse in a script</h3>
+<p>In a standalone script, call <code>.parse_args()</code> without a list. It reads the command-line arguments automatically. Put parsing and output in <code>main()</code> so the calculation can be imported without processing the caller's command-line arguments.</p>
+<p>Create <code>field_area.py</code>:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_area</span><span class="p">(</span><span class="n">width_m</span><span class="p">,</span> <span class="n">length_m</span><span class="p">):</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">width_m</span> <span class="o">*</span> <span class="n">length_m</span>
+    <span class="k">return</span> <span class="n">area</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Calculate field area"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"width_m"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"field width (m)"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"length_m"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"field length (m)"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--unit"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">"m2"</span><span class="p">,</span> <span class="s2">"ha"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="s2">"m2"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+    <span class="n">area</span> <span class="o">=</span> <span class="n">calculate_area</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">width_m</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">length_m</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">unit</span> <span class="o">==</span> <span class="s2">"ha"</span><span class="p">:</span>
+        <span class="n">area</span> <span class="o">/=</span> <span class="mi">10_000</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">area</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre>
+<p>Run the script from the terminal:</p>
+<pre><code class="language-bash">python<span class="w"> </span>field_area.py<span class="w"> </span><span class="m">120</span><span class="w"> </span><span class="m">80</span>
+</code></pre>
+<pre><code class="language-text">9600 m2
+</code></pre>
+<p>Supply the option to change the result unit:</p>
+<pre><code class="language-bash">python<span class="w"> </span>field_area.py<span class="w"> </span><span class="m">120</span><span class="w"> </span><span class="m">80</span><span class="w"> </span>--unit<span class="w"> </span>ha
+</code></pre>
+<pre><code class="language-text">0.96 ha
+</code></pre>
+<p>Display help:</p>
+<pre><code class="language-bash">python<span class="w"> </span>field_area.py<span class="w"> </span>--help
+</code></pre>
+<p><code>argparse</code> checks argument syntax and conversion, but does not check all domain-specific rules. For example, negative dimensions require separate validation if they are invalid for the application.</p>
+<p>Try omitting a required dimension or supplying <code>--unit km</code>. Read the error message. Extend the parser with an optional <code>--name</code> argument for a field identifier.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>
